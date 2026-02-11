@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Level English Literature: The Tempest & Ariel Study App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f7fafc;
+            border-bottom: 3px solid #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .tab-button {
+            padding: 20px 30px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #4a5568;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+
+        .tab-button:hover {
+            background: #edf2f7;
+            color: #2d3748;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #2d3748;
+            font-size: 2em;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #4a5568;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .character-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-left: 5px solid #667eea;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .character-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        }
+
+        .character-card h4 {
+            color: #667eea;
+            font-size: 1.3em;
+            margin-bottom: 10px;
+        }
+
+        .character-card .role {
+            color: #718096;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .relationship-map {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .relationship-diagram {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .node {
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #2d3748;
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .timeline {
+            background: #f7fafc;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 30px 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 50px;
+            top: 40px;
+            bottom: -30px;
+            width: 3px;
+            background: #667eea;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-date {
+            width: 100px;
+            font-weight: bold;
+            color: #667eea;
+            flex-shrink: 0;
+        }
+
+        .timeline-content {
+            flex: 1;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .poem-card {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .poem-card h3 {
+            color: #764ba2;
+            margin-top: 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .poem-card h3:hover {
+            color: #667eea;
+        }
+
+        .toggle-icon {
+            font-size: 0.8em;
+            transition: transform 0.3s;
+        }
+
+        .toggle-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .poem-content {
+            margin-top: 20px;
+        }
+
+        .device-tag {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .theme-tag {
+            display: inline-block;
+            background: #764ba2;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 5px 5px 5px 0;
+        }
+
+        .analysis-section {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .analysis-section h4 {
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+
+        .quote-box {
+            border-left: 4px solid #667eea;
+            background: #edf2f7;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            border-radius: 5px;
+        }
+
+        .strategy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .strategy-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .strategy-card h4 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .strategy-card ul {
+            list-style-position: inside;
+        }
+
+        .strategy-card li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        .collapsible {
+            display: none;
+        }
+
+        .collapsible.show {
+            display: block;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1em;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .progress-tracker {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .progress-bar {
+            background: #e2e8f0;
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .checkbox-list {
+            list-style: none;
+        }
+
+        .checkbox-list li {
+            padding: 10px;
+            margin: 5px 0;
+            background: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .checkbox-list li:hover {
+            background: #edf2f7;
+        }
+
+        .checkbox-list input[type="checkbox"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+            cursor: pointer;
+        }
+
+        .checkbox-list li.checked {
+            background: #c6f6d5;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: #f7fafc;
+        }
+
+        .note-box {
+            background: #fff9c4;
+            border-left: 5px solid #fbc02d;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .note-box strong {
+            color: #f57c00;
+        }
+
+        @media (max-width: 768px) {
+            .character-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .strategy-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-wrap: wrap;
+            }
+
+            .tab-button {
+                flex: 1 1 50%;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .tab-content {
+                padding: 20px;
+            }
+        }
+
+        /* Interactive Character Map Styles */
+        .character-node .node-circle {
+            transition: all 0.3s ease;
+        }
+
+        .character-node:hover .node-circle {
+            filter: brightness(1.2);
+            stroke-width: 4;
+            transform: scale(1.05);
+        }
+
+        .character-node.active .node-circle {
+            stroke: #fbbf24;
+            stroke-width: 5;
+            filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.6));
+        }
+
+        .relationship-line {
+            transition: all 0.3s ease;
+        }
+
+        .relationship-label {
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 A-Level English Literature Mastery</h1>
+            <p>The Tempest & Ariel by Sylvia Plath - Your Path to an A*</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab(event, 'tempest-overview')">The Tempest Overview</button>
+            <button class="tab-button" onclick="openTab(event, 'tempest-characters')">Character Analysis</button>
+            <button class="tab-button" onclick="openTab(event, 'tempest-context')">Historical Context</button>
+            <button class="tab-button" onclick="openTab(event, 'plath-poems')">Sylvia Plath Poems</button>
+            <button class="tab-button" onclick="openTab(event, 'study-strategies')">Study Strategies</button>
+            <button class="tab-button" onclick="openTab(event, 'progress')">Track Progress</button>
+        </div>
+
+        <!-- The Tempest Overview Tab -->
+        <div id="tempest-overview" class="tab-content active">
+            <h2>The Tempest - Complete Overview</h2>
+            
+            <div class="note-box">
+                <strong>Why The Tempest Matters:</strong> This is Shakespeare's final solo play, written around 1610-1611. It explores themes of power, forgiveness, colonialism, art vs nature, and redemption. Understanding the language is key to unlocking these profound themes!
+            </div>
+
+            <h3>Plot Summary (In Modern Language)</h3>
+            <p><strong>Act 1:</strong> Prospero, the rightful Duke of Milan, lives on an island with his daughter Miranda after being betrayed by his brother Antonio. Using magic, he creates a storm (the tempest) to shipwreck his enemies including Antonio, King Alonso of Naples, and others.</p>
+            
+            <p><strong>Act 2:</strong> The shipwrecked nobles wander the island. Antonio plots with Sebastian to kill Alonso and seize the throne of Naples. Meanwhile, the comic characters Trinculo and Stephano encounter Caliban, Prospero's enslaved creature.</p>
+            
+            <p><strong>Act 3:</strong> Ferdinand (Alonso's son) and Miranda fall in love. Caliban, Trinculo, and Stephano plot to kill Prospero. Prospero watches everything through his spirit servant, Ariel.</p>
+            
+            <p><strong>Act 4:</strong> Prospero blesses Ferdinand and Miranda's engagement with a magical celebration. He then remembers Caliban's plot and disrupts the festivities to deal with the threat.</p>
+            
+            <p><strong>Act 5:</strong> Prospero confronts his enemies, reveals himself, forgives them, and gives up his magic. He frees Ariel and plans to return to Milan with everyone, including the reformed Antonio.</p>
+
+            <h3>Key Themes Explained</h3>
+            <div class="character-grid">
+                <div class="character-card">
+                    <h4>Power & Control</h4>
+                    <p>Prospero controls the island through magic, while others seek power through betrayal and manipulation. The play questions: What is legitimate power? Is control through force justified?</p>
+                </div>
+                <div class="character-card">
+                    <h4>Forgiveness & Mercy</h4>
+                    <p>Instead of revenge, Prospero chooses forgiveness. This Christian ideal was important in Shakespeare's time. The question is: Does forgiveness = weakness or strength?</p>
+                </div>
+                <div class="character-card">
+                    <h4>Colonialism</h4>
+                    <p>Prospero's treatment of Caliban reflects European colonization. Caliban says "This island's mine, by Sycorax my mother." This raises questions about who has the right to rule.</p>
+                </div>
+                <div class="character-card">
+                    <h4>Nature vs Nurture</h4>
+                    <p>Miranda was educated ("nurtured") while Caliban represents "nature" - wild and supposedly uncivilized. But is Caliban naturally bad, or made that way by treatment?</p>
+                </div>
+                <div class="character-card">
+                    <h4>Illusion vs Reality</h4>
+                    <p>Nothing is as it seems. Magic creates illusions, people pretend to be what they're not, and the play itself is an illusion. "We are such stuff as dreams are made on."</p>
+                </div>
+                <div class="character-card">
+                    <h4>Freedom & Imprisonment</h4>
+                    <p>Ariel wants freedom, Caliban is enslaved, Ferdinand is imprisoned, and even Prospero is trapped by his need for revenge. True freedom comes when Prospero releases everyone—including himself.</p>
+                </div>
+            </div>
+
+            <h3>Language Translation Guide</h3>
+            <table>
+                <tr>
+                    <th>Shakespeare's Language</th>
+                    <th>Modern Meaning</th>
+                    <th>Why It Matters</th>
+                </tr>
+                <tr>
+                    <td>"Thou" / "Thee" / "Thy"</td>
+                    <td>"You" / "Your"</td>
+                    <td>Shows informal/intimate address OR lower status</td>
+                </tr>
+                <tr>
+                    <td>"Hath" / "Doth"</td>
+                    <td>"Has" / "Does"</td>
+                    <td>Old verb forms - just replace mentally</td>
+                </tr>
+                <tr>
+                    <td>"Ere" / "E'er"</td>
+                    <td>"Before" / "Ever"</td>
+                    <td>Common time references</td>
+                </tr>
+                <tr>
+                    <td>"Prithee"</td>
+                    <td>"I pray thee" = "Please"</td>
+                    <td>Polite request</td>
+                </tr>
+                <tr>
+                    <td>Inverted word order</td>
+                    <td>"Know'st thou" = "Do you know"</td>
+                    <td>Creates rhythm and emphasis</td>
+                </tr>
+            </table>
+
+            <div class="note-box">
+                <strong>Pro Tip:</strong> When reading Shakespeare, try reading out loud! The rhythm helps understanding. Also, don't get stuck on every word - get the gist of the sentence first, then go back for details.
+            </div>
+        </div>
+
+        <!-- Character Analysis Tab -->
+        <div id="tempest-characters" class="tab-content">
+            <h2>Character Analysis & Relationships</h2>
+
+            <div class="relationship-map">
+                <h3>Character Relationship Web</h3>
+                <p style="text-align: center; color: #718096; margin-bottom: 20px;">Click on any character to see their details!</p>
+                
+                <div style="position: relative;">
+                    <svg id="character-map" width="800" height="600" style="max-width: 100%; height: auto;">
+                        <!-- Relationship lines (drawn first so they're behind circles) -->
+                        <line x1="400" y1="300" x2="250" y2="200" stroke="#2d3748" stroke-width="2" class="relationship-line"/>
+                        <text x="320" y="240" font-size="12" fill="#e53e3e" class="relationship-label">Daughter</text>
+                        
+                        <line x1="400" y1="300" x2="550" y2="200" stroke="#2d3748" stroke-width="2" class="relationship-line"/>
+                        <text x="480" y="240" font-size="12" fill="#e53e3e" class="relationship-label">Servant</text>
+                        
+                        <line x1="400" y1="300" x2="250" y2="400" stroke="#2d3748" stroke-width="2" class="relationship-line"/>
+                        <text x="320" y="360" font-size="12" fill="#e53e3e" class="relationship-label">Slave</text>
+                        
+                        <line x1="400" y1="300" x2="550" y2="400" stroke="#2d3748" stroke-width="2" class="relationship-line"/>
+                        <text x="480" y="360" font-size="12" fill="#38b2ac" class="relationship-label">Tests him</text>
+                        
+                        <line x1="250" y1="200" x2="550" y2="400" stroke="#e53e3e" stroke-width="2" stroke-dasharray="5,5" class="relationship-line"/>
+                        <text x="400" y="300" font-size="12" fill="#e53e3e" class="relationship-label">Love</text>
+                        
+                        <line x1="400" y1="300" x2="100" y2="300" stroke="#e53e3e" stroke-width="2" class="relationship-line"/>
+                        <text x="250" y="290" font-size="12" fill="#e53e3e" class="relationship-label">Betrayed by</text>
+                        
+                        <line x1="400" y1="300" x2="700" y2="300" stroke="#2d3748" stroke-width="2" class="relationship-line"/>
+                        <text x="550" y="290" font-size="12" fill="#2d3748" class="relationship-label">Enemy</text>
+                        
+                        <line x1="700" y1="300" x2="550" y2="400" stroke="#2d3748" stroke-width="2" class="relationship-line"/>
+                        <text x="630" y="360" font-size="12" fill="#2d3748" class="relationship-label">Father</text>
+                        
+                        <!-- Character nodes -->
+                        <!-- Prospero -->
+                        <g class="character-node" data-character="prospero" onclick="showCharacterInfo('prospero')" style="cursor: pointer;">
+                            <circle cx="400" cy="300" r="60" fill="#667eea" stroke="#2d3748" stroke-width="3" class="node-circle"/>
+                            <text x="400" y="305" text-anchor="middle" fill="white" font-weight="bold" font-size="16" pointer-events="none">PROSPERO</text>
+                        </g>
+                        
+                        <!-- Miranda -->
+                        <g class="character-node" data-character="miranda" onclick="showCharacterInfo('miranda')" style="cursor: pointer;">
+                            <circle cx="250" cy="200" r="45" fill="#48bb78" stroke="#2d3748" stroke-width="2" class="node-circle"/>
+                            <text x="250" y="205" text-anchor="middle" fill="white" font-weight="bold" pointer-events="none">Miranda</text>
+                        </g>
+                        
+                        <!-- Ariel -->
+                        <g class="character-node" data-character="ariel" onclick="showCharacterInfo('ariel')" style="cursor: pointer;">
+                            <circle cx="550" cy="200" r="45" fill="#9f7aea" stroke="#2d3748" stroke-width="2" class="node-circle"/>
+                            <text x="550" y="205" text-anchor="middle" fill="white" font-weight="bold" pointer-events="none">Ariel</text>
+                        </g>
+                        
+                        <!-- Caliban -->
+                        <g class="character-node" data-character="caliban" onclick="showCharacterInfo('caliban')" style="cursor: pointer;">
+                            <circle cx="250" cy="400" r="45" fill="#f56565" stroke="#2d3748" stroke-width="2" class="node-circle"/>
+                            <text x="250" y="405" text-anchor="middle" fill="white" font-weight="bold" pointer-events="none">Caliban</text>
+                        </g>
+                        
+                        <!-- Ferdinand -->
+                        <g class="character-node" data-character="ferdinand" onclick="showCharacterInfo('ferdinand')" style="cursor: pointer;">
+                            <circle cx="550" cy="400" r="45" fill="#ed8936" stroke="#2d3748" stroke-width="2" class="node-circle"/>
+                            <text x="550" y="405" text-anchor="middle" fill="white" font-weight="bold" pointer-events="none">Ferdinand</text>
+                        </g>
+                        
+                        <!-- Antonio -->
+                        <g class="character-node" data-character="antonio" onclick="showCharacterInfo('antonio')" style="cursor: pointer;">
+                            <circle cx="100" cy="300" r="40" fill="#fc8181" stroke="#2d3748" stroke-width="2" class="node-circle"/>
+                            <text x="100" y="305" text-anchor="middle" fill="white" font-weight="bold" font-size="14" pointer-events="none">Antonio</text>
+                        </g>
+                        
+                        <!-- Alonso -->
+                        <g class="character-node" data-character="alonso" onclick="showCharacterInfo('alonso')" style="cursor: pointer;">
+                            <circle cx="700" cy="300" r="40" fill="#4299e1" stroke="#2d3748" stroke-width="2" class="node-circle"/>
+                            <text x="700" y="305" text-anchor="middle" fill="white" font-weight="bold" font-size="14" pointer-events="none">Alonso</text>
+                        </g>
+                        
+                        <!-- Gonzalo -->
+                        <g class="character-node" data-character="gonzalo" onclick="showCharacterInfo('gonzalo')" style="cursor: pointer;">
+                            <circle cx="400" cy="150" r="35" fill="#38b2ac" stroke="#2d3748" stroke-width="2" class="node-circle"/>
+                            <text x="400" y="155" text-anchor="middle" fill="white" font-weight="bold" font-size="13" pointer-events="none">Gonzalo</text>
+                        </g>
+                    </svg>
+                    
+                    <!-- Character info panel -->
+                    <div id="character-info-panel" style="display: none; background: white; border: 3px solid #667eea; border-radius: 10px; padding: 20px; margin-top: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+                        <div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 15px;">
+                            <h4 id="character-name" style="color: #667eea; margin: 0; font-size: 1.5em;"></h4>
+                            <button onclick="closeCharacterInfo()" style="background: #e53e3e; color: white; border: none; border-radius: 5px; padding: 5px 15px; cursor: pointer; font-weight: bold;">✕</button>
+                        </div>
+                        <p id="character-role" style="color: #718096; font-style: italic; margin-bottom: 15px;"></p>
+                        <div id="character-details"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Detailed Character Profiles</h3>
+            
+            <div class="character-grid">
+                <div class="character-card">
+                    <h4>Prospero</h4>
+                    <p class="role">The Rightful Duke of Milan / Magician</p>
+                    <p><strong>Key Traits:</strong> Powerful, controlling, learned, vengeful (then forgiving), protective father</p>
+                    <p><strong>Represents:</strong> The artist/playwright (controlling the "play" on the island), colonizer, patriarch, reason/civilization</p>
+                    <p><strong>Character Arc:</strong> Goes from seeking revenge to choosing forgiveness and freedom. Renounces magic = Shakespeare retiring?</p>
+                    <div class="quote-box">"We are such stuff as dreams are made on, and our little life is rounded with a sleep." - Prospero's famous meditation on mortality and illusion</div>
+                    <p><strong>Analysis:</strong> Prospero is morally complex. He's sympathetic (wronged, protective) but also tyrannical (enslaves Caliban, controls everyone). This ambiguity makes him fascinating!</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Miranda</h4>
+                    <p class="role">Prospero's Daughter</p>
+                    <p><strong>Key Traits:</strong> Innocent, compassionate, naïve, obedient but with her own will</p>
+                    <p><strong>Represents:</strong> Purity, the "civilized" woman, new possibilities</p>
+                    <p><strong>Character Arc:</strong> Awakens to love and the wider world. Her famous line "O brave new world" is both hopeful and ironic—she doesn't know how corrupt people can be</p>
+                    <div class="quote-box">"O brave new world, that has such people in't!" - Miranda upon seeing the nobles (the irony: they're actually terrible people!)</div>
+                    <p><strong>Analysis:</strong> Critics debate if she has agency or is just Prospero's pawn. She does defy him when in love, showing some independence.</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Caliban</h4>
+                    <p class="role">Son of the witch Sycorax / "Savage and deformed slave"</p>
+                    <p><strong>Key Traits:</strong> Resentful, poetic, degraded, angry, connected to nature</p>
+                    <p><strong>Represents:</strong> The colonized native, "natural man," the Other, rebellion against oppression</p>
+                    <p><strong>Character Arc:</strong> Goes from Prospero's servant to attempted murderer, to final recognition</p>
+                    <div class="quote-box">"You taught me language, and my profit on't / Is I know how to curse." - Caliban's bitter recognition of colonial education</div>
+                    <p><strong>Analysis:</strong> Most complex character! He speaks beautifully about the island but is treated as a monster. His attempted rape of Miranda is condemned, but his anger at being dispossessed is sympathetic. Post-colonial readings center him as the tragic hero.</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Ariel</h4>
+                    <p class="role">Air Spirit / Prospero's Servant</p>
+                    <p><strong>Key Traits:</strong> Magical, eager to please, desires freedom, efficient, merciful</p>
+                    <p><strong>Represents:</strong> Imagination, art, the ephemeral, non-human intelligence</p>
+                    <p><strong>Character Arc:</strong> Serves Prospero loyally while longing for freedom, which is finally granted</p>
+                    <div class="quote-box">"Do you love me, master? No?" - Ariel's poignant question that reveals longing for emotional connection</div>
+                    <p><strong>Analysis:</strong> Ariel is neither human nor purely mechanical—somewhere between. This middle ground makes Ariel fascinating. Gender-neutral (usually), representing pure creativity.</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Ferdinand</h4>
+                    <p class="role">Prince of Naples / Alonso's Son</p>
+                    <p><strong>Key Traits:</strong> Noble, romantic, patient, willing to work</p>
+                    <p><strong>Represents:</strong> Ideal young lover, redemption of next generation, hope</p>
+                    <p><strong>Character Arc:</strong> Tested by Prospero through labor, proves himself worthy of Miranda</p>
+                    <p><strong>Analysis:</strong> Less complex than others, but that's the point—he represents uncomplicated virtue and the possibility of a better future.</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Antonio</h4>
+                    <p class="role">Prospero's Treacherous Brother / Usurping Duke of Milan</p>
+                    <p><strong>Key Traits:</strong> Ambitious, cynical, unrepentant, manipulative</p>
+                    <p><strong>Represents:</strong> Political evil, Machiavellian ambition</p>
+                    <p><strong>Character Arc:</strong> Notably DOESN'T repent—remains silent when confronted. This is significant!</p>
+                    <p><strong>Analysis:</strong> The unredeemed villain. His silence suggests that forgiveness doesn't always lead to redemption. Some critics see this as Shakespeare's realism.</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Alonso</h4>
+                    <p class="role">King of Naples</p>
+                    <p><strong>Key Traits:</strong> Remorseful, grief-stricken, capable of change</p>
+                    <p><strong>Represents:</strong> Genuine repentance and redemption</p>
+                    <p><strong>Character Arc:</strong> From guilt over his role in Prospero's exile to joy at son's survival and reconciliation</p>
+                    <p><strong>Analysis:</strong> Contrasts with Antonio—shows that true remorse enables forgiveness to work.</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Gonzalo</h4>
+                    <p class="role">Honest Old Counsellor</p>
+                    <p><strong>Key Traits:</strong> Optimistic, idealistic, kind-hearted, loyal</p>
+                    <p><strong>Represents:</strong> Humanist philosophy, utopian thinking</p>
+                    <p><strong>Character Arc:</strong> Remains consistently good throughout, providing moral compass</p>
+                    <p><strong>Analysis:</strong> His utopian speech (based on Montaigne) presents an ideal society but is mocked by cynics. Shakespeare presents both views without fully endorsing either.</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>Stephano & Trinculo</h4>
+                    <p class="role">Comic Servants / Butler and Jester</p>
+                    <p><strong>Key Traits:</strong> Drunk, foolish, cowardly, greedy</p>
+                    <p><strong>Represents:</strong> Low comedy, parody of colonialism, human weakness</p>
+                    <p><strong>Character Arc:</strong> Their failed rebellion mirrors Antonio's plots—showing that ambition and evil exist at all social levels</p>
+                    <p><strong>Analysis:</strong> Provide comic relief but also serious commentary—they treat Caliban as Prospero does, showing that exploitation isn't limited to the powerful.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Historical Context Tab -->
+        <div id="tempest-context" class="tab-content">
+            <h2>Historical Context of The Tempest</h2>
+
+            <div class="note-box">
+                <strong>Why Context Matters for A*:</strong> Examiners want to see you understand how Shakespeare's world influenced the play. This isn't just background—it's crucial for deep analysis!
+            </div>
+
+            <h3>Timeline: England 1610-1611</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">1603</div>
+                    <div class="timeline-content">
+                        <h4>James I Becomes King</h4>
+                        <p>James VI of Scotland becomes James I of England, uniting the crowns. He's interested in magic and wrote "Daemonologie" (1597). Prospero's magic may reflect this royal interest.</p>
+                        <p><strong>Impact on play:</strong> The masque in Act 4 is typical court entertainment for James. Themes of legitimate rule vs usurpation resonate with James's own claim to the throne.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1609</div>
+                    <div class="timeline-content">
+                        <h4>Sea Venture Shipwreck</h4>
+                        <p>English ship wrecks in Bermuda on its way to Virginia colony. Survivors lived on the island for 10 months before reaching Virginia. William Strachey's account circulated in London.</p>
+                        <p><strong>Impact on play:</strong> Direct inspiration for the tempest scene! The Bermudas were called "Devil's Islands" but survivors found them paradisiacal—matching the play's island.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1610</div>
+                    <div class="timeline-content">
+                        <h4>Colonial Expansion</h4>
+                        <p>Virginia Company establishing Jamestown colony. England competing with Spain for American territories. Debates about treatment of indigenous peoples.</p>
+                        <p><strong>Impact on play:</strong> Caliban's "This island's mine" directly reflects Native American dispossession. Prospero's "civilizing mission" mirrors colonial justifications.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">1610-11</div>
+                    <div class="timeline-content">
+                        <h4>The Tempest Written</h4>
+                        <p>Likely Shakespeare's final solo play. First performed at court November 1, 1611. Later performed for Princess Elizabeth's wedding (1613).</p>
+                        <p><strong>Impact on play:</strong> Prospero giving up magic often read as Shakespeare's farewell to theatre. Themes of reconciliation fitting for royal wedding.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Key Historical Contexts</h3>
+
+            <div class="character-grid">
+                <div class="character-card">
+                    <h4>🌍 The Age of Exploration</h4>
+                    <p><strong>Context:</strong> Europeans encountering "New World" peoples. Debates: Are they human? Can they be Christianized? Who owns the land?</p>
+                    <p><strong>In the play:</strong> Caliban represents indigenous peoples. Prospero's education project mirrors missionary efforts. The question "who owns the island?" is central.</p>
+                    <p><strong>For essays:</strong> "The play reflects colonial anxieties about the rights of conquest versus natural ownership, embodied in Prospero and Caliban's conflicting claims."</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>📚 Renaissance Humanism</h4>
+                    <p><strong>Context:</strong> Revival of classical learning. Belief in education's power to improve humanity. Interest in magic as "natural philosophy" (early science).</p>
+                    <p><strong>In the play:</strong> Prospero's books are his power source. Miranda's education. Gonzalo's utopia based on Montaigne's essay.</p>
+                    <p><strong>For essays:</strong> "Prospero embodies the Renaissance ideal of the magus—a scholar whose knowledge grants power over nature."</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>👑 Divine Right of Kings</h4>
+                    <p><strong>Context:</strong> Belief that monarchs rule by God's will. Usurpation is both political crime and sin. Great Chain of Being: hierarchy reflects divine order.</p>
+                    <p><strong>In the play:</strong> Antonio's usurpation disrupts natural order. Prospero's restoration is righteous. Even Caliban's rebellion is "unnatural."</p>
+                    <p><strong>For essays:</strong> "The play endorses hierarchical order: Prospero's rule is legitimate (ducal birthright), while Antonio and Caliban's challenges are portrayed as destructive chaos."</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>🎭 Jacobean Theatre & Masques</h4>
+                    <p><strong>Context:</strong> Court masques were elaborate entertainments with music, dance, special effects. Expensive spectacles showing royal power. Increasingly used indoor Blackfriars theatre with better effects.</p>
+                    <p><strong>In the play:</strong> The wedding masque (Act 4) is a play-within-a-play. Ariel's tricks are theatrical illusions. Prospero as director.</p>
+                    <p><strong>For essays:</strong> "The Tempest is self-reflexive—Prospero's magic mirrors the playwright's craft, both creating compelling illusions that reveal truth."</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>⚖️ Justice & Mercy Debate</h4>
+                    <p><strong>Context:</strong> Christian theology emphasized mercy and forgiveness. But state needed justice/punishment. Tension between Old Testament justice and New Testament mercy.</p>
+                    <p><strong>In the play:</strong> Prospero's choice to forgive rather than punish. "The rarer action is in virtue than in vengeance." Very Christian message.</p>
+                    <p><strong>For essays:</strong> "Prospero's trajectory from revenge to mercy reflects Christian doctrine that forgiveness demonstrates divine grace and moral superiority."</p>
+                </div>
+
+                <div class="character-card">
+                    <h4>🔮 Magic & Science</h4>
+                    <p><strong>Context:</strong> Boundary between "natural magic" (proto-science) and "black magic" (demonic) was unclear. King James was fascinated but also fearful. Witch trials common.</p>
+                    <p><strong>In the play:</strong> Prospero's "white magic" vs Sycorax's "black magic." His renunciation may reflect contemporary anxieties about overreaching knowledge.</p>
+                    <p><strong>For essays:</strong> "Prospero's magic is portrayed as learned and controlled ('white magic'), contrasting with Sycorax's dark witchcraft, reflecting period distinctions between acceptable and forbidden knowledge."</p>
+                </div>
+            </div>
+
+            <h3>Literary Context & Influences</h3>
+            
+            <div class="analysis-section">
+                <h4>Sources Shakespeare Used:</h4>
+                <ul>
+                    <li><strong>Virgil's Aeneid:</strong> Dido and Aeneas parallel Miranda and Ferdinand; the storm opening; magical island</li>
+                    <li><strong>Ovid's Metamorphoses:</strong> Prospero's farewell speech closely echoes Medea's invocation</li>
+                    <li><strong>Montaigne's Essays (Florio translation):</strong> Gonzalo's utopia speech is almost direct quotation from "Of Cannibals"</li>
+                    <li><strong>Travel narratives:</strong> Strachey's "True Reportory" (Bermuda shipwreck); Eden's "Decades of the New World"</li>
+                    <li><strong>Italian romances:</strong> Lost children, magical islands, recognition scenes common in pastoral romance</li>
+                </ul>
+            </div>
+
+            <div class="analysis-section">
+                <h4>The "Romance" Genre</h4>
+                <p>The Tempest belongs to Shakespeare's "late romances" (also: Pericles, Cymbeline, The Winter's Tale). These share:</p>
+                <ul>
+                    <li>Loss and recovery of children</li>
+                    <li>Magical or improbable events</li>
+                    <li>Movement from court to country/island and back</li>
+                    <li>Reconciliation and forgiveness over tragedy</li>
+                    <li>Older generation giving way to younger</li>
+                    <li>Renewal and rebirth symbolism</li>
+                </ul>
+                <p><strong>Why it matters:</strong> Genre creates audience expectations—we expect happy ending, so focus is on HOW characters reach reconciliation, not IF.</p>
+            </div>
+
+            <div class="note-box">
+                <strong>Essay Technique:</strong> Don't just list historical facts. Always link context to specific moments in the play and to your argument. Format: "In [scene/quote], Shakespeare reflects [historical context], suggesting that [your interpretation]."
+            </div>
+        </div>
+
+        <!-- Sylvia Plath Poems Tab -->
+        <div id="plath-poems" class="tab-content">
+            <h2>Sylvia Plath: Ariel Poems Analysis</h2>
+
+            <input type="text" class="search-box" id="poem-search" placeholder="🔍 Search for a poem by title..." onkeyup="searchPoems()">
+
+            <div class="note-box">
+                <strong>About Sylvia Plath & Ariel:</strong> These poems were written in the final months of Plath's life (1962-63), during an intensely productive period. They're confessional, raw, and powerful—dealing with death, rebirth, female identity, motherhood, and trauma. Understanding the biographical context enriches but doesn't limit interpretation!
+            </div>
+
+            <div id="poems-container">
+                <!-- MORNING SONG -->
+                <div class="poem-card" data-poem-name="morning song">
+                    <h3 onclick="togglePoem(this)">Morning Song <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Simile</div>
+                        <div class="device-tag">Metaphor</div>
+                        <div class="device-tag">Personification</div>
+                        <div class="device-tag">Imagery</div>
+                        <div class="theme-tag">Motherhood</div>
+                        <div class="theme-tag">Identity</div>
+                        <div class="theme-tag">Ambivalence</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>A tender yet ambivalent meditation on new motherhood. The speaker describes her newborn as both miraculous and strange, examining her complex feelings about becoming a mother.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "Love set you going like a fat gold watch"
+                            </div>
+                            <p><strong>Simile/Metaphor:</strong> Baby compared to a "fat gold watch"—mechanical, wound up, precious but impersonal. Suggests life as mechanistic process. "Love" is active force but also seems distant from speaker herself.</p>
+
+                            <div class="quote-box">
+                                "Our voices echo, magnifying your arrival. New statue. / In a drafty museum"
+                            </div>
+                            <p><strong>Extended Metaphor:</strong> Museum imagery suggests the baby is something to be observed, admired but separate. "Drafty" implies coldness, discomfort. Voices "echo"—emptiness? The parents feel inadequate, awed but unprepared.</p>
+
+                            <div class="quote-box">
+                                "I'm no more your mother / Than the cloud that distills a mirror to reflect its own slow / Effacement at the wind's hand"
+                            </div>
+                            <p><strong>Complex Simile:</strong> Mother-child bond is compared to cloud and mirror—both temporary, neither with agency. "Effacement" = erasure. The speaker sees herself disappearing into motherhood, losing identity. Beautiful but disturbing image.</p>
+
+                            <div class="quote-box">
+                                "The window square / Whitens and swallows its dull stars"
+                            </div>
+                            <p><strong>Personification & Imagery:</strong> Window "swallows" stars—dawn erasing night. Mirrors baby's cry "swallowing" the house's silence. Visual imagery of lightening sky suggests hope/new beginning but also loss (stars gone).</p>
+
+                            <div class="quote-box">
+                                "And now you try / Your handful of notes; / The clear vowels rise like balloons"
+                            </div>
+                            <p><strong>Simile & Sound Imagery:</strong> Baby's sounds are "balloons"—light, floating, rising. Shift from mechanical watch to organic balloons shows warming. "Clear vowels" = pure, new language. Tone becomes more tender, affectionate.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Maternal Ambivalence:</strong> The poem doesn't present idealized motherhood. The speaker is in awe but also feels alienated, mechanical. This honesty was radical in 1960s.</p>
+                            <p><strong>Identity & Erasure:</strong> "I'm no more your mother" suggests fear of losing selfhood. The cloud "effacement" image—mother disappears as child appears.</p>
+                            <p><strong>Nature vs. Artifice:</strong> "Fat gold watch" (artificial) vs "balloons" (natural/playful). Movement from mechanical to organic suggests growing connection.</p>
+                            <p><strong>Sound & Silence:</strong> Cry interrupts "moth-breath" quiet. Baby's voice "tries" notes—learning, music, communication. Suggests hope.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Written about Plath's first child, Frieda (born 1960). Challenges 1950s-60s idealization of motherhood. Plath's confessional honesty about mixed feelings was groundbreaking.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's strength is its honesty about maternal ambivalence without being unloving. The progression from mechanical "watch" to organic "balloons" shows emotional journey—speaker warming to the baby while maintaining complexity of feeling.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SHEEP IN FOG -->
+                <div class="poem-card" data-poem-name="sheep in fog">
+                    <h3 onclick="togglePoem(this)">Sheep in Fog <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Imagery</div>
+                        <div class="device-tag">Symbolism</div>
+                        <div class="device-tag">Metaphor</div>
+                        <div class="theme-tag">Depression</div>
+                        <div class="theme-tag">Isolation</div>
+                        <div class="theme-tag">Death</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>A deeply bleak poem about depression and isolation. The speaker rides through fog, feeling disconnected from the world, moving toward an unknown dark destination. Written shortly before Plath's death.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "The hills step off into whiteness"
+                            </div>
+                            <p><strong>Personification & Imagery:</strong> Hills "step off"—suggests disappearance, suicide even. "Whiteness" = fog but also void, nothingness. Landscape itself seems to be vanishing/dying.</p>
+
+                            <div class="quote-box">
+                                "People or stars / Regard me sadly, I disappoint them"
+                            </div>
+                            <p><strong>Ambiguity & Personification:</strong> Can't distinguish people from stars—depressed vision sees no difference between human and distant/cold objects. "Disappoint"—speaker feels she's failing everyone, burden of expectation. Passive construction ("regard me") suggests lack of agency.</p>
+
+                            <div class="quote-box">
+                                "The train leaves a line of breath. / O slow / Horse the colour of rust"
+                            </div>
+                            <p><strong>Metaphor & Color Symbolism:</strong> Train's steam is "breath"—alive but also dissipating. Horse is "rust" color—decay, oxidation, wearing away. "Slow"—world moving in sluggish depression-time. Everything marked by decay.</p>
+
+                            <div class="quote-box">
+                                "Hooves, dolorous bells— / All morning the / Morning has been blackening"
+                            </div>
+                            <p><strong>Sound Imagery & Oxymoron:</strong> "Dolorous bells"—funeral bells, mourning. "Morning...blackening"—paradox! Morning should lighten but this darkens. Suggests depression making even daybreak feel like death. Brilliant reversal of natural order.</p>
+
+                            <div class="quote-box">
+                                "A flower left out. / My bones hold a stillness"
+                            </div>
+                            <p><strong>Metaphor:</strong> Speaker as "flower left out"—forgotten, freezing, dying. Not dramatic but pathetic (in original sense). "Bones hold stillness"—death imagery. Not moving toward stillness but already still inside. Death is internal state, not just destination.</p>
+
+                            <div class="quote-box">
+                                "Starless and fatherless, a dark water"
+                            </div>
+                            <p><strong>Symbolism & Absence:</strong> "Starless"—no guidance, no hope. "Fatherless"—abandonment (Plath's father died when she was 8—recurring trauma). "Dark water"—amniotic? Death? Both life source and drowning threat. Implies being un-born, returning to pre-existence.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Depression as Fog:</strong> Central extended metaphor. Fog obscures vision, isolates, disorients—perfect depression symbol. Not dramatic but quiet suffocation.</p>
+                            <p><strong>Movement Toward Death:</strong> Journey imagery but destination unclear. "Blackening" morning, "dolorous bells," "stillness"—all point toward death but it's slow, inevitable, not chosen.</p>
+                            <p><strong>Loss of Self:</strong> Can't distinguish stars from people, becomes "flower left out," bones are already still. Speaker is disappearing, becoming object not subject.</p>
+                            <p><strong>Paternal Absence:</strong> "Fatherless"—literal (father died) but also spiritual abandonment. Links to Plath's lifelong grief.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>One of the last poems Plath wrote (January 1963), weeks before her suicide. The bleak tone and death imagery are tragically prescient. Some read it as suicide note; others as clinical depression description.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's power lies in its quiet despair—not dramatic but relentless. The "morning...blackening" reversal epitomizes depression's inversion of normal experience. Everything that should give life/hope becomes death/despair.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THE APPLICANT -->
+                <div class="poem-card" data-poem-name="the applicant">
+                    <h3 onclick="togglePoem(this)">The Applicant <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Satire</div>
+                        <div class="device-tag">Dialogue</div>
+                        <div class="device-tag">Repetition</div>
+                        <div class="device-tag">Irony</div>
+                        <div class="theme-tag">Marriage</div>
+                        <div class="theme-tag">Gender Roles</div>
+                        <div class="theme-tag">Commodification</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>A savage satire on marriage as economic transaction. A salesperson-like speaker offers a woman as product to a male "applicant," listing her features like an appliance. Brutally critiques 1950s gender roles and commodification of women.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "First, are you our sort of a person? / Do you wear / A glass eye, false teeth or a crutch"
+                            </div>
+                            <p><strong>Dialogue & Grotesque Imagery:</strong> Opens like job interview but for marriage! Lists disabilities—suggests need to be "broken" or incomplete to need marriage. Mocking but also dark—marriage as prosthetic for inadequacy.</p>
+
+                            <div class="quote-box">
+                                "A living doll, everywhere you look. / It can sew, it can cook, / It can talk, talk, talk"
+                            </div>
+                            <p><strong>Metaphor & Dehumanization:</strong> Wife as "living doll"—toy, plaything, manufactured. "It"—not "she," reducing to object. "Can sew, cook, talk"—1950s wifely duties listed mechanically. Repetition of "talk" suggests annoying chatter, reinforcing sexist stereotype while critiquing it.</p>
+
+                            <div class="quote-box">
+                                "It works, there is nothing wrong with it. / You have a hole, it's a poultice"
+                            </div>
+                            <p><strong>Extended Metaphor & Crude Imagery:</strong> Wife as medical aid. "Hole"—emotional/psychological/sexual need, but crudely physical. "Poultice"—something to cover wound. Marriage fills deficiency but it's utilitarian, not romantic. Shocking directness.</p>
+
+                            <div class="quote-box">
+                                "My boy, it's your last resort. / Will you marry it, marry it, marry it"
+                            </div>
+                            <p><strong>Repetition & Hard Sell:</strong> "Last resort"—desperate salesman. Triple "marry it" mimics pushy advertisement, creates incantatory pressure. Emphasizes "it" not "her"—dehumanization complete. Tone mocking but also darkly accurate about marriage pressure.</p>
+
+                            <div class="quote-box">
+                                "Naked as paper to start / But in twenty-five years she'll be silver, / In fifty, gold"
+                            </div>
+                            <p><strong>Simile & Irony:</strong> "Naked as paper"—blank, ready to be written on (no identity). Silver/gold wedding anniversaries—but these precious metals mock: wife's value only in duration endured. Time doesn't enrich her but commodifies further.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Marriage as Business Transaction:</strong> The entire poem uses commercial language. Wife is product, husband is customer. Love/romance completely absent.</p>
+                            <p><strong>Dehumanization of Women:</strong> Constant "it," listing of functions, comparison to appliances. Women reduced to utility.</p>
+                            <p><strong>1950s Conformity:</strong> "Are you our sort of person?"—pressure to conform, marry, fit mold. Satirizes post-war domestic ideology.</p>
+                            <p><strong>Male Inadequacy Too:</strong> Man must be "broken" (glass eye, crutch) to need marriage. Both genders trapped in dehumanizing system.</p>
+                            <p><strong>Feminist Critique:</strong> Plath exposes marriage ideology's sexism through exaggeration. Makes visible what's normalized.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Written 1962, during Plath's marital breakdown. Her marriage to Ted Hughes was collapsing. The poem channels personal anger into broader social critique of 1950s marriage ideology.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's brilliance is its form matching content—using advertisement/sales language to critique commodification. The insistent rhythm and repetition create sense of brainwashing, pressure. Satire works by exaggerating what was actually normalized in 1950s-60s culture.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LADY LAZARUS -->
+                <div class="poem-card" data-poem-name="lady lazarus">
+                    <h3 onclick="togglePoem(this)">Lady Lazarus <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Biblical Allusion</div>
+                        <div class="device-tag">Holocaust Imagery</div>
+                        <div class="device-tag">Dramatic Monologue</div>
+                        <div class="device-tag">Dark Humor</div>
+                        <div class="theme-tag">Suicide & Rebirth</div>
+                        <div class="theme-tag">Performance</div>
+                        <div class="theme-tag">Female Power</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Plath's most famous poem. The speaker boasts of her suicide attempts as theatrical performances, comparing herself to Lazarus (resurrected by Jesus) and Holocaust victims. Concludes with threat of revenge and rebirth. Shocking, powerful, controversial.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "I have done it again. / One year in every ten / I manage it"
+                            </div>
+                            <p><strong>Casual Tone & Repetition:</strong> "Done it again"—like routine chore! Understated for suicide attempt. "Manage"—suggests skill, accomplishment. Every ten years—pattern, cycle. Creates disturbing mix of pride and horror.</p>
+
+                            <div class="quote-box">
+                                "Dying / Is an art, like everything else. / I do it exceptionally well"
+                            </div>
+                            <p><strong>Metaphor & Irony:</strong> Suicide as "art"—performance, craft, aesthetic act. "Exceptionally well"—dark boast. Links to confessional poetry turning pain into art. Self-aware about commodifying suffering.</p>
+
+                            <div class="quote-box">
+                                "A sort of walking miracle, my skin / Bright as a Nazi lampshade"
+                            </div>
+                            <p><strong>Holocaust Imagery:</strong> Most controversial lines. Nazi lampshades allegedly made from victims' skin (disputed historically but powerful myth). Speaker identifies with Holocaust victims—both objectified, destroyed, commodified. Critics debate if this appropriates trauma or validly expresses it.</p>
+
+                            <div class="quote-box">
+                                "Ash, ash— / You poke and stir. / Flesh, bone, there is nothing there"
+                            </div>
+                            <p><strong>Holocaust Imagery Continued:</strong> Crematorium ashes. "You poke and stir"—medical examination? Voyeuristic audience? "Nothing there"—reduced to nothing, but also untouchable, unreachable core preserved through destruction.</p>
+
+                            <div class="quote-box">
+                                "Gentleman, ladies / These are my hands / My knees"
+                            </div>
+                            <p><strong>Performative Language:</strong> Circus barker! "Step right up!" tone. Body parts on display—striptease, freak show. Makes audience complicit—we're the voyeurs. Exposes how society consumes female suffering as entertainment.</p>
+
+                            <div class="quote-box">
+                                "Out of the ash / I rise with my red hair / And I eat men like air"
+                            </div>
+                            <p><strong>Phoenix Imagery & Threat:</strong> Phoenix rises from ashes—rebirth. "Red hair"—flame, life, rage. "Eat men like air"—reversal! Usually women consumed; now she consumes. "Like air"—essential, constant, casual. Turns victimhood into power.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Suicide as Performance:</strong> Speaker stages death for audience. Critiques how society spectacularizes female pain.</p>
+                            <p><strong>Resurrection & Rebirth:</strong> Lazarus (Biblical) + Phoenix (mythological). Each death followed by return, stronger.</p>
+                            <p><strong>Commodification of Suffering:</strong> "They had to call and call / And pick the worms off me like sticky pearls"—medical intervention as violation. Survivor becomes spectacle.</p>
+                            <p><strong>Holocaust Appropriation Debate:</strong> Using Holocaust imagery for personal pain controversial. Defense: expressing extremity of suffering, critiquing objectification. Criticism: trivializes unique historical horror.</p>
+                            <p><strong>Female Rage & Power:</strong> Final threat—victim becomes avenger. Consuming rather than consumed. Controversial but powerful.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Plath attempted suicide in 1953 (age 20). This poem written 1962. Addresses her two major attempts (the "three" includes expected future death). Written during marital breakdown—"you" may address Ted Hughes. Read at BBC shortly before her death in 1963.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's power comes from its shocking self-awareness. Speaker knows she's performing, knows it's grotesque, does it anyway. The Holocaust imagery remains controversial but fits pattern of using extremity to express extremity. Final reversal—victim becoming threat—is wish fulfillment but also critique of power dynamics.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TULIPS -->
+                <div class="poem-card" data-poem-name="tulips">
+                    <h3 onclick="togglePoem(this)">Tulips <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Extended Metaphor</div>
+                        <div class="device-tag">Color Symbolism</div>
+                        <div class="device-tag">Personification</div>
+                        <div class="device-tag">Contrast</div>
+                        <div class="theme-tag">Illness</div>
+                        <div class="theme-tag">Identity</div>
+                        <div class="theme-tag">Life vs Death</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Speaker in hospital after surgery desires the peaceful whiteness/nothingness of illness. Red tulips brought as get-well gift disturb her with their vivid life. She resents their demand that she return to living, identity, attachments.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "I am nobody; I have nothing to do with explosions"
+                            </div>
+                            <p><strong>Contradiction & Desire for Nothingness:</strong> Desires to be "nobody"—no identity, no obligations. "Explosions"—life's intensity, emotions, demands. Hospital offers escape from selfhood. Depression speaking but also seductive peace.</p>
+
+                            <div class="quote-box">
+                                "I didn't want any flowers, I only wanted / To lie with my hands turned up and be utterly empty"
+                            </div>
+                            <p><strong>Gesture & Desire:</strong> Hands "turned up"—death pose, surrender, receptive but passive. "Utterly empty"—not partially. Flowers represent life, connection, concern—all rejected. Wants absolute zero.</p>
+
+                            <div class="quote-box">
+                                "The tulips are too excitable, it is winter here"
+                            </div>
+                            <p><strong>Personification & Season Metaphor:</strong> Tulips are "excitable"—manic, demanding. Speaker is "winter"—dormant, cold, still. Clash between their energy and her exhaustion. Nature vs. anti-nature.</p>
+
+                            <div class="quote-box">
+                                "Their redness talks to my wound, it corresponds"
+                            </div>
+                            <p><strong>Synesthesia & Color Symbolism:</strong> Red "talks"—visual becomes auditory. Red = blood, wound, vitality, life. "Corresponds"—echoes, mirrors, demands response. Wound isn't just physical—psychological. Tulips insist on connection.</p>
+
+                            <div class="quote-box">
+                                "I have given my name and my day-clothes up to the nurses / And my history to the anesthetist and my body to surgeons"
+                            </div>
+                            <p><strong>Catalogue & Relinquishment:</strong> Systematic stripping of identity. Name (identity), day-clothes (social self), history (past), body (physical being). Hospital as ultimate depersonalization—and she welcomes it!</p>
+
+                            <div class="quote-box">
+                                "Now I have lost myself I am sick of baggage"
+                            </div>
+                            <p><strong>Metaphor:</strong> "Baggage"—family photos, emotional ties, responsibilities. Usually we fear losing ourselves; here she's relieved. "Sick of"—pun! Physically sick but also fed up with. Selfhood as burden.</p>
+
+                            <div class="quote-box">
+                                "The tulips should be behind bars like dangerous animals"
+                            </div>
+                            <p><strong>Simile & Reversal:</strong> Life-giving flowers are "dangerous"! They threaten her death-in-life peace. Reversal of normal values—health/life become threats, illness becomes safety.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Desire for Annihilation:</strong> Not dramatic suicide but quiet erasure. Hospital offers legitimate escape from selfhood.</p>
+                            <p><strong>Life as Intrusion:</strong> Tulips = well-meaning violence. They force return to identity, responsibility, feeling. </p>
+                            <p><strong>Color Symbolism:</strong> White (hospital, peace, death) vs. Red (tulips, life, blood, intensity). She wants white/nothingness.</p>
+                            <p><strong>Identity as Burden:</strong> Family photos are "baggage," relationships are hooks. Selfhood isn't precious but exhausting.</p>
+                            <p><strong>Depression's Logic:</strong> Poem expresses depression's inverted values perfectly—death/nothingness attractive, life/connection threatening.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Written March 1961 after appendectomy. Plath really received tulips in hospital. The poem isn't simply biographical but uses experience to explore depression's phenomenology.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's brilliance is making the reader understand an alien desire—to be "nobody," to be "empty." The tulips become almost monstrous in their vitality. Shows how depression inverts normal values without romanticizing it. The red vs white color symbolism structures entire emotional conflict.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CUT -->
+                <div class="poem-card" data-poem-name="cut">
+                    <h3 onclick="togglePoem(this)">Cut <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Extended Metaphor</div>
+                        <div class="device-tag">Historical Allusion</div>
+                        <div class="device-tag">Dark Humor</div>
+                        <div class="device-tag">Vivid Imagery</div>
+                        <div class="theme-tag">Violence</div>
+                        <div class="theme-tag">American Identity</div>
+                        <div class="theme-tag">Control</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Speaker cuts her thumb while cooking and watches blood flow. The accident spirals into wild metaphors involving American history, war, and violence. Manic energy, dark humor, disturbing fascination with the wound.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "What a thrill— / My thumb instead of an onion. / The top quite gone / Except for a sort of hinge of skin"
+                            </div>
+                            <p><strong>Darkly Excited Tone & Grotesque Description:</strong> "What a thrill"—perverse excitement at injury! Mistaking thumb for onion—dissociation, seeing own body as object. "Hinge of skin"—mechanical, detailed, clinical. Disturbing fascination.</p>
+
+                            <div class="quote-box">
+                                "A celebration, this is. / Out of a gap / A million soldiers run, / Redcoats, every one"
+                            </div>
+                            <p><strong>Historical Metaphor & Hyperbole:</strong> Blood as British Redcoats (American Revolution). Wound becomes battleground. "Celebration"—ironic! Violence as spectacle. "Million"—exaggeration, but feels huge to speaker. Links personal to historical violence.</p>
+
+                            <div class="quote-box">
+                                "Whose side are they on?"
+                            </div>
+                            <p><strong>Question & Ambiguity:</strong> Are blood cells helping or harming? Medical process unclear to speaker. Also: is speaker on side of health/healing or drawn to injury? Uncertainty about one's own body/desires.</p>
+
+                            <div class="quote-box">
+                                "Saboteur, / Kamikaze man"
+                            </div>
+                            <p><strong>War Imagery:</strong> Self-harm as self-sabotage. "Kamikaze"—Japanese suicide pilots (WWII). Links self to self-destruction. Dark humor but also genuine insight—accident may not be accident.</p>
+
+                            <div class="quote-box">
+                                "The stain on your / Gauze Ku Klux Klan / Babushka"
+                            </div>
+                            <p><strong>Jarring Juxtaposition:</strong> KKK (American racist violence) + Babushka (Russian grandmother's headscarf). Incongruous! Creates surreal, disturbing effect. Bandage becomes linked to violence, oppression. American history's violence surfaces everywhere.</p>
+
+                            <div class="quote-box">
+                                "Trepanned veteran, / Dirty girl, / Thumb stump"
+                            </div>
+                            <p><strong>Catalogue & Self-address:</strong> "Trepanned"—skull drilled (medieval/ancient surgery). "Dirty girl"—shame, childhood scolding. "Thumb stump"—crude, minimal. Multiple identities collapse into injured part. Also: "dirty" from blood but also moral judgment?</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Fascination with Violence:</strong> Speaker is thrilled, excited by injury. Disturbing but honest about the appeal of pain/violence.</p>
+                            <p><strong>American History's Violence:</strong> Redcoats (Revolution), Kamikaze (WWII), KKK (racism). Personal injury evokes national violent history. Plath as American poet processing this legacy.</p>
+                            <p><strong>Control & Loss of Control:</strong> Accident while cooking (domestic task) but speaker's response is manic, wild. Seeking control through watching, metaphorizing?</p>
+                            <p><strong>Body as Battlefield:</strong> Extended war metaphors throughout. Own body becomes site of conflict. Links personal to political/historical.</p>
+                            <p><strong>Dark Humor:</strong> "Celebration," "What a thrill"—inappropriate responses create dark comedy. Humor as defense? Or genuine perverse pleasure?</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Written October 1962. Plath really did cut her thumb. The poem's manic energy may reflect her psychological state—creative surge but also instability. The American imagery reflects her identity as American abroad (living in England).</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's shock value comes from its excited tone about injury. The cascade of historical violence metaphors suggests that personal pain evokes/reveals historical trauma. The "celebration" framing is darkly ironic but also suggests the seductive appeal of pain, spectacle, intensity—uncomfortable truths.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continuing with more poems... Due to length, I'll include a few more key ones and indicate the pattern -->
+
+                <!-- DADDY -->
+                <div class="poem-card" data-poem-name="daddy">
+                    <h3 onclick="togglePoem(this)">Daddy <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Holocaust Imagery</div>
+                        <div class="device-tag">Nursery Rhyme</div>
+                        <div class="device-tag">Repetition</div>
+                        <div class="device-tag">Extended Metaphor</div>
+                        <div class="theme-tag">Father-Daughter</div>
+                        <div class="theme-tag">Oppression</div>
+                        <div class="theme-tag">Liberation</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Plath's most controversial and famous poem. Speaker addresses her dead father, comparing him to a Nazi and herself to a Jew. Expresses rage, love, and the need to kill his memory to be free. Shocking Holocaust metaphors, nursery-rhyme rhythms, violent imagery.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "You do not do, you do not do / Any more, black shoe / In which I have lived like a foot"
+                            </div>
+                            <p><strong>Repetition & Extended Metaphor:</strong> Childish repetition ("do not do") creates nursery rhyme feel. Father as "black shoe"—constrictive, dark. Speaker as "foot"—trapped inside, shaped/deformed by container. Brilliant image of oppressive relationship.</p>
+
+                            <div class="quote-box">
+                                "I used to pray to recover you. / Ach, du"
+                            </div>
+                            <p><strong>German Language & Ambivalence:</strong> "Ach, du"—German for "Oh, you." Father's German heritage. But also: language of Nazis (coming). Mix of intimacy and horror. "Pray to recover"—religious devotion, idolatry even.</p>
+
+                            <div class="quote-box">
+                                "An engine, an engine / Chuffing me off like a Jew. / A Jew to Dachau, Auschwitz, Belsen"
+                            </div>
+                            <p><strong>Holocaust Imagery:</strong> Train to concentration camps. Speaker identifies as Jew, father (implicitly) as Nazi. Enormously controversial—using Holocaust as personal metaphor. Defense: expressing extremity of oppression. Criticism: appropriating unique historical trauma.</p>
+
+                            <div class="quote-box">
+                                "I think I may well be a Jew. / The snows of the Tyrol, the clear beer of Vienna / Are not very pure or true"
+                            </div>
+                            <p><strong>Identification & Irony:</strong> "May well be"—tentative but claims Jewish identity. Tyrol/Vienna—Austrian/German landscape. "Not very pure"—ironic! Nazis obsessed with "purity." Turns their ideology against them.</p>
+
+                            <div class="quote-box">
+                                "Every woman adores a Fascist, / The boot in the face, the brute / Brute heart of a brute like you"
+                            </div>
+                            <p><strong>Provocative Generalization & Repetition:</strong> "Every woman adores a Fascist"—outrageous claim! Dark truth about attraction to power/control? Or ironic critique? "Boot in the face"—Orwell's "1984" image. Triple "brute"—animalistic, mindless violence. Exposes sadomasochistic dynamic.</p>
+
+                            <div class="quote-box">
+                                "If I've killed one man, I've killed two— / The vampire who said he was you"
+                            </div>
+                            <p><strong>Vampire Metaphor:</strong> Father as vampire—undead, drinking life/blood. Must be killed repeatedly. "Stake in your fat black heart"—violence, finality. But also: husband Ted Hughes (the "two")—blames him for perpetuating father's oppression.</p>
+
+                            <div class="quote-box">
+                                "Daddy, daddy, you bastard, I'm through"
+                            </div>
+                            <p><strong>Childish Address + Profanity:</strong> "Daddy" (little girl) + "bastard" (adult rage). Mixing registers shows split consciousness. "I'm through"—liberation! Breaking free. But cost? Poem ends with this triumph.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Electra Complex:</strong> Father-daughter relationship as obsessive, sexualized, destructive. Freudian reading: can't separate, can't mature.</p>
+                            <p><strong>Holocaust Metaphor Controversy:</strong> Most debated aspect. Using Nazi/Jew for personal pain—is it valid expression or appropriation? Plath claims extremity justifies extreme metaphor.</p>
+                            <p><strong>Patriarchal Oppression:</strong> Feminist reading: father represents all male oppression. Personal is political. "Every woman adores a Fascist"—critiques female complicity in own oppression.</p>
+                            <p><strong>Exorcism/Liberation:</strong> Poem as ritual killing. Speaking trauma to destroy its power. "I'm through"—freedom achieved through articulation.</p>
+                            <p><strong>Repetition & Nursery Rhyme:</strong> Childish rhythms ("do not do," "daddy, daddy") regress to childhood trauma source. But also: making horror into song, art.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Plath's father Otto died when she was 8 (1940). She was devastated, felt abandoned. This poem written October 1962, during marital breakdown. "Vampire" may refer to Ted Hughes. Plath read it aloud at BBC with dramatic intensity.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's power comes from its extremity and its mix of childish and adult voices. The Holocaust imagery remains divisive—some see it as powerful expression of oppression, others as inappropriate appropriation. The nursery-rhyme rhythm creates disturbing contrast with violent content. Final "I'm through" suggests liberation but at great psychic cost.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ARIEL -->
+                <div class="poem-card" data-poem-name="ariel">
+                    <h3 onclick="togglePoem(this)">Ariel <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Extended Metaphor</div>
+                        <div class="device-tag">Fragmented Syntax</div>
+                        <div class="device-tag">Color Imagery</div>
+                        <div class="device-tag">Speed/Movement</div>
+                        <div class="theme-tag">Transcendence</div>
+                        <div class="theme-tag">Female Power</div>
+                        <div class="theme-tag">Transformation</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>The title poem of the collection. Speaker on a galloping horse at dawn, experiencing transcendent flight. The self dissolves/transforms. Movement toward the sun, toward annihilation or liberation or both. Ecstatic, fragmented, mysterious.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "Stasis in darkness. / Then the substanceless blue / Pour of tor and distances"
+                            </div>
+                            <p><strong>Fragmented Syntax & Color Imagery:</strong> Opens with stillness before dawn. "Substanceless blue"—sky/dawn as liquid, pouring. "Tor"—rocky hill. Landscape dissolves into color and movement. Syntax breaking down mirrors dissolution.</p>
+
+                            <div class="quote-box">
+                                "God's lioness, / How one we grow, / Pivot of heels and knees!"
+                            </div>
+                            <p><strong>Metaphor & Transformation:</strong> Speaker as "God's lioness"—powerful, wild, divine. Horse and rider become "one"—merging identities. "Pivot of heels and knees"—technical riding language but also ecstatic union. Movement as spiritual experience.</p>
+
+                            <div class="quote-box">
+                                "The child's cry / Melts in the wall"
+                            </div>
+                            <p><strong>Dissolution Imagery:</strong> Child's cry (duty, motherhood, domesticity) "melts"—disappears. Wall could be literal or metaphorical boundary. Speaker leaving behind maternal role, obligations. Liberation or abandonment?</div>
+
+                            <div class="quote-box">
+                                "And I / Am the arrow, / The dew that flies / Suicidal, at one with the drive / Into the red / Eye, the cauldron of morning"
+                            </div>
+                            <p><strong>Multiple Metaphors & Paradox:</strong> Arrow—directed, purposeful, weapon. Dew—delicate, evaporating. "Suicidal"—death drive but also ecstatic merger. "Red eye"—sun? Target? God's eye? "Cauldron"—transformative, consuming. Flying toward annihilation/transformation. Ecstatic but also terrifying.</p>
+
+                            <p><strong>Ariel as Name:</strong> Plath's horse was named Ariel. Also: Shakespeare's Tempest spirit (airy, magical). Also: Jerusalem/lion of God (Hebrew). Multiple resonances—wildness, spirituality, freedom.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Transcendence:</strong> Movement beyond self, beyond body. Mystical experience through physical intensity (galloping).</p>
+                            <p><strong>Dissolution of Self:</strong> "I / Am the arrow"—becomes pure direction, purpose. Self simplified/purified or destroyed?</p>
+                            <p><strong>Escape from Domesticity:</strong> "Child's cry melts"—leaving behind maternal role. Controversial but honest about ambivalence.</p>
+                            <p><strong>Ambiguous Ending:</strong> Flying toward sun—Icarus myth? Death? Rebirth? Both? Plath leaves it open. "Suicidal" but also ecstatic.</p>
+                            <p><strong>Female Power:</strong> "God's lioness"—fierce, divine feminine. Traditionally passive woman becomes arrow, force.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Written October 1962 about Plath's real horse Ariel. She rode alone at dawn in Devon. The experience of speed, danger, exhilaration inspired the poem. Became title poem of collection published posthumously.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's brilliance is its syntactic fragmentation mirroring psychological fragmentation/transformation. The ambiguity of the ending—is this liberation or death?—makes it endlessly fascinating. The "suicidal" drive toward sun can be read as destructive OR as mystical union. Plath captures moment of pure intensity without resolving its meaning.
+                        </div>
+                    </div>
+                </div>
+
+<!-- EDGE (Final Poem) -->
+                <div class="poem-card" data-poem-name="edge">
+                    <h3 onclick="togglePoem(this)">Edge <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Classical Allusion</div>
+                        <div class="device-tag">Aesthetic Language</div>
+                        <div class="device-tag">Personification</div>
+                        <div class="theme-tag">Death</div>
+                        <div class="theme-tag">Perfection</div>
+                        <div class="theme-tag">Motherhood</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>One of Plath's last poems (5 Feb 1963, days before her death). A dead woman "perfected" in death, her children folded back into her body. The moon looks on coldly. Eerily calm, aesthetic treatment of death. Often read as Plath's final statement.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">
+                                "The woman is perfected. / Her dead / Body wears the smile of accomplishment"
+                            </div>
+                            <p><strong>Disturbing Aesthetic:</strong> Death as "perfection"—ultimate achievement. "Accomplishment"—success, completion. Reverses normal values (life = success). "Smile"—classical death masks, peaceful but also disturbing. Death as art object.</p>
+
+                            <div class="quote-box">
+                                "The illusion of a Greek necessity / Flows in the scrolls of her toga"
+                            </div>
+                            <p><strong>Classical Allusion:</strong> Greek tragedy—death was "necessary," fated. "Illusion"—undercuts this! Maybe death isn't necessary but chosen/made to seem so. "Toga"—classical drapery, statue-like. Dead woman as art, marble perfection.</p>
+
+                            <div class="quote-box">
+                                "Each dead child coiled, a white serpent, / One at each little / Pitcher of milk, now empty"
+                            </div>
+                            <p><strong>Shocking Imagery:</strong> Dead children "coiled" at mother's breasts. "White serpent"—Eden imagery? Innocence corrupted? "Pitcher of milk, now empty"—breasts no longer nourishing. Mother has taken children with her? Or metaphorical? Deeply disturbing.</p>
+
+                            <div class="quote-box">
+                                "She has folded / Them back into her body as petals / Of a rose close"
+                            </div>
+                            <p><strong>Natural Metaphor:</strong> Rose closing at night—natural, beautiful process. But applied to death! Children returned to womb = un-birth. Beautiful language for horrific idea creates tension. Is this protective or destructive?</p>
+
+                            <div class="quote-box">
+                                "The moon has nothing to be sad about, / Staring from her hood of bone. / She is used to this sort of thing. / Her blacks crackle and drag"
+                            </div>
+                            <p><strong>Personification & Indifference:</strong> Moon as witness, female but cold. "Hood of bone"—skull, death. "Used to this"—many women have died. Women's deaths unremarkable to universe. "Blacks crackle and drag"—funeral garments but also night sky. Cosmic indifference to individual tragedy.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>💡 Key Themes & Interpretations</h4>
+                            <p><strong>Death as Perfection:</strong> Most disturbing theme. Death as ultimate achievement, completion. Finality as beauty.</p>
+                            <p><strong>Maternal Death Fantasy:</strong> Taking children with her? Protecting them from world? Or metaphor for ending maternal role? Biographical reading makes this especially disturbing (Plath had two young children).</p>
+                            <p><strong>Aesthetic vs. Ethical:</strong> Beautiful language for terrible subject. Art makes death lovely—is this honest or evasive?</p>
+                            <p><strong>Cosmic Indifference:</strong> Moon "used to this"—women's deaths are routine. No special meaning, no mourning. Nihilistic vision.</p>
+                            <p><strong>Classical vs. Modern:</strong> "Greek necessity" (fate) vs. modern choice. Is death fated or chosen? "Illusion" suggests constructed meaning.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>📝 Context</h4>
+                            <p>Plath's last poem, written 5 days before her suicide (Feb 11, 1963). She had two children (Frieda, 3 and Nicholas, 1). The poem's calm tone contrasts with the violence of other late poems. Often read as acceptance or preparation for death.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The poem's horror lies in its calm aesthetic treatment of death. "Perfected" is the key word—death as completion, art, achievement. The dead children imagery is almost unbearably disturbing, especially knowing Plath's biography. The moon's indifference provides cosmic perspective: individual death means nothing. Beautiful language makes horror worse, not better—aestheticizing what shouldn't be beautiful.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FEVER 103 -->
+                <div class="poem-card" data-poem-name="fever 103">
+                    <h3 onclick="togglePoem(this)">Fever 103° <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Religious Imagery</div>
+                        <div class="device-tag">Purification</div>
+                        <div class="device-tag">Repetition</div>
+                        <div class="theme-tag">Transcendence</div>
+                        <div class="theme-tag">Sexuality</div>
+                        <div class="theme-tag">Purity</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>The speaker has a high fever and experiences visions of purity, sin, and transcendence. She imagines herself being purified by fire, becoming ethereal and rising beyond earthly contamination—particularly sexual contamination.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">"Pure? What does it mean? / The tongues of hell / Are dull, dull as the triple / Tongues of dull, fat Cerberus"</div>
+                            <p><strong>Questioning & Classical Allusion:</strong> Opens with fundamental question about purity. Cerberus (three-headed dog guarding hell) represents earthly, carnal contamination. "Dull" repeated—emphasizes lack of transcendent power. Hell itself is boring, heavy.</p>
+
+                            <div class="quote-box">"Love, love, the low smokes roll / From me like Isadora's scarves, I'm in a fright"</div>
+                            <p><strong>Allusion & Simile:</strong> Isadora Duncan (dancer) died when scarf caught in car wheel—beauty leading to death. Speaker's "love" (sexuality?) dissipates as smoke. "Fright"—fear of love/sexuality/body.</p>
+
+                            <div class="quote-box">"I am too pure for you or anyone. / Your body / Hurts me as the world hurts God"</div>
+                            <p><strong>Religious Imagery & Inversion:</strong> Speaker claims divine purity. Others' bodies are wounds to her as sinful world wounds God. Reversal—usually we're impure before God. Here speaker IS pure, others contaminate.</p>
+
+                            <div class="quote-box">"I am a lantern, my head a moon / Of Japanese paper, my gold beaten skin / Infinitely delicate and infinitely expensive"</div>
+                            <p><strong>Transformation Imagery:</strong> Becoming light, ethereal, valuable. "Japanese paper"—translucent, delicate. "Gold beaten"—refined through suffering like alchemy. Physical body becoming spirit/light.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> The fever becomes metaphor for purification through suffering. Speaker desires to transcend the body, particularly sexual body. Religious imagery (hell, God, purity) frames physical illness as spiritual journey. The final transformation into light/lantern suggests escape from flesh.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- THE MOON AND THE YEW TREE -->
+                <div class="poem-card" data-poem-name="the moon and the yew tree">
+                    <h3 onclick="togglePoem(this)">The Moon and the Yew Tree <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Symbolism</div>
+                        <div class="device-tag">Religious Imagery</div>
+                        <div class="device-tag">Personification</div>
+                        <div class="theme-tag">Despair</div>
+                        <div class="theme-tag">Spirituality</div>
+                        <div class="theme-tag">Isolation</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Speaker contemplates a yew tree and moon outside a church. Both become symbols of death, coldness, and spiritual emptiness. The church offers no comfort; the moon is a bald, cold mother figure. One of Plath's bleakest poems about religious despair.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices & Analysis</h4>
+                            
+                            <div class="quote-box">"This is the light of the mind, cold and planetary. / The trees of the mind are black. The light is blue"</div>
+                            <p><strong>Color Symbolism & Extended Metaphor:</strong> "Light of the mind"—consciousness itself is cold, alien like moon. Mental landscape = dark trees, blue light. Depression's internal world made visible. Not warm sun but cold moon.</p>
+
+                            <div class="quote-box">"The moon is my mother. She is not sweet like Mary. / Her blue garments unloose small bats and owls"</div>
+                            <p><strong>Maternal Figure & Dark Natural Imagery:</strong> Moon as mother—cold, distant, not nurturing Virgin Mary. "Unloose bats and owls"—nocturnal creatures, omens. Motherhood associated with darkness, not comfort.</p>
+
+                            <div class="quote-box">"The yew tree points up. It has a Gothic shape. / The eyes lift after it and find the moon"</div>
+                            <p><strong>Symbolism:</strong> Yew trees = death (planted in graveyards). "Points up"—suggests heaven but leads only to cold moon, not God. Gothic = medieval church architecture but also genre of darkness, horror.</p>
+
+                            <div class="quote-box">"The message of the yew tree is blackness—blackness and silence"</div>
+                            <p><strong>Direct Statement:</strong> No comfort, no meaning, just void. Unusual directness for Plath—the bleakness stated plainly. Death's message isn't peace but nothingness.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> Plath wrote this from Ted Hughes's prompt "Write about the view from your window." The resulting poem transforms landscape into internal despair. The absent/inadequate mother (moon), the death symbol (yew), the empty church—all suggest spiritual and emotional desolation. No redemption, no comfort, only "blackness and silence."
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ELM -->
+                <div class="poem-card" data-poem-name="elm">
+                    <h3 onclick="togglePoem(this)">Elm <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Personification</div>
+                        <div class="device-tag">Pathetic Fallacy</div>
+                        <div class="device-tag">Dialogue</div>
+                        <div class="theme-tag">Fear</div>
+                        <div class="theme-tag">Madness</div>
+                        <div class="theme-tag">Possession</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>An elm tree speaks of suffering, terror, and madness. The tree embodies female suffering and the speaker identifies with it. Themes of being inhabited by terror, hearing voices, and being split/divided. Dark, Gothic, unsettling.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"I know the bottom, she says. I know it with my great tap root: / It is what you fear. / I do not fear it: I have been there"</div>
+                            <p><strong>Tree as Speaker & Wisdom:</strong> Elm knows "the bottom"—death, madness, despair. "Great tap root"—reaches deep into darkness. Has experienced what speaker fears. Tree as oracle/prophet of doom.</p>
+
+                            <div class="quote-box">"Or shall I bring you the sound of poisons? / This is rain now, this big hush. / And this is the fruit of it: tin-white, like arsenic"</div>
+                            <p><strong>Transformation of Nature:</strong> Even rain becomes poison. "Tin-white arsenic"—nature perverted into death. What should nourish (rain) becomes toxic. Paranoid vision where everything threatens.</p>
+
+                            <div class="quote-box">"I am inhabited by a cry. / Nightly it flaps out / Looking, with its hooks, for something to love"</div>
+                            <p><strong>Possession Imagery:</strong> Speaker (or tree) possessed by cry—external force inside. "Hooks"—violent, desperate grasping. Love sought but with violence. Need for love becomes monstrous.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GETTING THERE -->
+                <div class="poem-card" data-poem-name="getting there">
+                    <h3 onclick="togglePoem(this)">Getting There <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Train Journey</div>
+                        <div class="device-tag">War Imagery</div>
+                        <div class="device-tag">Rebirth</div>
+                        <div class="theme-tag">Trauma</div>
+                        <div class="theme-tag">Endurance</div>
+                        <div class="theme-tag">Transformation</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>A nightmarish train journey through war-torn landscape, with speaker enduring physical and psychological torment to reach undefined destination. Dense with war imagery, references to trenches, wounds, and suffering. Ends with rebirth imagery.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"How far is it? / How far is it now, the place where I am going?"</div>
+                            <p><strong>Repeated Question:</strong> Journey's destination unclear. Existential travel—going somewhere but where? Death? Healing? Transformation? Urgency in repetition.</p>
+
+                            <div class="quote-box">"It is so small / The place I am getting to, why are there these obstacles"</div>
+                            <p><strong>Paradox:</strong> Destination "small" but obstacles enormous. Perhaps death is small/simple but getting there arduous. Or healing seems minor but trauma blocks it.</p>
+
+                            <div class="quote-box">"And I, stepping from this skin / Of old bandages, boredoms, old faces / Step to you from the black car of Lethe, / Pure as a baby"</div>
+                            <p><strong>Rebirth Imagery & Classical Allusion:</strong> Shedding old skin = renewal. "Lethe"—Greek river of forgetfulness in underworld. Dying to past, reborn "pure." Train becomes death-rebirth vehicle.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MEDUSA -->
+                <div class="poem-card" data-poem-name="medusa">
+                    <h3 onclick="togglePoem(this)">Medusa <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Mythological Allusion</div>
+                        <div class="device-tag">Extended Metaphor</div>
+                        <div class="device-tag">Marine Imagery</div>
+                        <div class="theme-tag">Maternal Control</div>
+                        <div class="theme-tag">Suffocation</div>
+                        <div class="theme-tag">Rebellion</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Speaker addresses her mother as Medusa—the Gorgon whose gaze turns people to stone. Describes maternal control as suffocating, petrifying force. Marine imagery (jellyfish, tentacles) combines with mythological to create portrait of overwhelming mother.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"Off that landspit of stony mouth-plugs, / Eyes rolled by white sticks"</div>
+                            <p><strong>Grotesque Imagery:</strong> Mother's features made monstrous. "Stony mouth-plugs"—death imagery, silencing. "Eyes rolled"—blindness or madness. Petrification theme begins.</p>
+
+                            <div class="quote-box">"Who do you think you are? / A Communion wafer? Blubbery Mary? / I shall take no bite of your body"</div>
+                            <p><strong>Religious Blasphemy & Rejection:</strong> Mother claims sacred status (Communion, Virgin Mary). Speaker refuses to consume/be consumed. "Blubbery"—grotesquely physical, not spiritual. Rejecting maternal body/control.</p>
+
+                            <div class="quote-box">"I didn't call you. / I didn't call you at all. / Nevertheless, nevertheless / You steamed to me over the sea"</div>
+                            <p><strong>Repetition & Inevitability:</strong> Mother comes unbidden. "Nevertheless" repeated—can't escape despite not calling. Maternal presence imposed, not invited.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DEATH & CO. -->
+                <div class="poem-card" data-poem-name="death & co">
+                    <h3 onclick="togglePoem(this)">Death & Co. <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Personification</div>
+                        <div class="device-tag">Dialogue</div>
+                        <div class="device-tag">Duality</div>
+                        <div class="theme-tag">Death</div>
+                        <div class="theme-tag">Seduction</div>
+                        <div class="theme-tag">Refusal</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Death personified as two men visiting the speaker. They're salesmen or suitors trying to convince her to die. She describes them but remains resistant. Dark humor mixed with genuine death fascination.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"Two, of course there are two. / It seems perfectly natural now"</div>
+                            <p><strong>Casual Tone & Duality:</strong> Death has two faces/approaches. "Natural"—death normalized, everyday visitor. Two different seductions or two aspects of same death?</p>
+
+                            <div class="quote-box">"The one who never looks up, whose eyes are lidded / And balled, like Blake's"</div>
+                            <p><strong>Allusion & Description:</strong> William Blake's death mask. First death = artistic, peaceful, classical. Eyes closed = gentle sleep. Traditional "good death."</p>
+
+                            <div class="quote-box">"The other does that. / He tells me how sweet / The babies look in their hospital / Icebox, a simple / Frill at the neck, / Then the flutings of their Ionian / Death-gowns"</div>
+                            <p><strong>Horrific Detail & Classical Reference:</strong> Second death = grotesque, focuses on dead children. "Icebox"—morgue refrigerator. "Ionian"—classical Greek, but for baby corpses! Beautiful language for horror creates disturbing effect.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POPPIES IN OCTOBER -->
+                <div class="poem-card" data-poem-name="poppies in october">
+                    <h3 onclick="togglePoem(this)">Poppies in October <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Color Imagery</div>
+                        <div class="device-tag">Simile</div>
+                        <div class="device-tag">Contrast</div>
+                        <div class="theme-tag">Beauty</div>
+                        <div class="theme-tag">Surprise</div>
+                        <div class="theme-tag">Gratitude</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Speaker surprised by red poppies blooming in autumn (wrong season). Their beauty seems miraculous against gray October. One of Plath's more positive poems—beauty as unexpected gift that pierces depression.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"Even the sun-clouds this morning cannot manage such skirts. / Nor the woman in the ambulance"</div>
+                            <p><strong>Comparison & Dark Undertone:</strong> Poppies more vivid than clouds or woman in ambulance (bleeding? dying?). Beauty exists despite/alongside suffering. Juxtaposition of flower and emergency.</p>
+
+                            <div class="quote-box">"O my God, what am I / That these late mouths should cry open / In a forest of frost, in a dawn of cornflowers"</div>
+                            <p><strong>Religious Exclamation & Question:</strong> Genuine wonder, almost prayer. "What am I"—humility, unworthiness. Flowers "cry open"—giving voice, beauty insists on being seen despite frost (death, cold).</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> Rare moment of gratitude in Plath. The poppies' wrong-season blooming becomes miracle. But notice dark undertones (ambulance, frost)—even beauty poem acknowledges suffering. The question "what am I / That..." suggests speaker feels undeserving of beauty, showing depression's self-perception.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- POPPIES IN JULY -->
+                <div class="poem-card" data-poem-name="poppies in july">
+                    <h3 onclick="togglePoem(this)">Poppies in July <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Apostrophe</div>
+                        <div class="device-tag">Color Symbolism</div>
+                        <div class="device-tag">Desire</div>
+                        <div class="theme-tag">Pain</div>
+                        <div class="theme-tag">Numbness</div>
+                        <div class="theme-tag">Self-harm</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Darker counterpart to "Poppies in October." Speaker addresses poppies but sees them as violent, dangerous. Desires their narcotic properties (poppies = opium source) to escape pain. Expresses wish for numbness, bloodlessness.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"Little poppies, little hell flames, / Do you do no harm?"</div>
+                            <p><strong>Apostrophe & Oxymoron:</strong> "Little" (diminutive, cute) + "hell flames" (terrifying). Direct address to flowers. Question—are they innocent or dangerous? Red = blood, fire, hell.</p>
+
+                            <div class="quote-box">"If I could bleed, or sleep!— / If my mouth could marry a hurt like that!"</div>
+                            <p><strong>Paradoxical Desire:</strong> Wants to bleed (feel) or sleep (not feel). "Marry a hurt"—commit to pain? Or take in opiate to stop pain? Ambiguous desire for both pain and numbness.</p>
+
+                            <div class="quote-box">"Colorless. Colorless"</div>
+                            <p><strong>Repetition & Desire for Emptiness:</strong> Wants to be drained of color/blood/life/feeling. Numb, blank, nothing. Depression's desire for absence.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STINGS -->
+                <div class="poem-card" data-poem-name="stings">
+                    <h3 onclick="togglePoem(this)">Stings <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Bee Symbolism</div>
+                        <div class="device-tag">Gender Roles</div>
+                        <div class="device-tag">Transformation</div>
+                        <div class="theme-tag">Female Power</div>
+                        <div class="theme-tag">Domesticity</div>
+                        <div class="theme-tag">Revenge</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>One of Plath's "bee poems" sequence. Speaker identifies with queen bee, rejecting worker bee domesticity. The queen rises powerfully, stinging. Feminist themes of rejecting prescribed female roles.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"They thought death was worth it, but I / Have a self to recover, a queen"</div>
+                            <p><strong>Rejection & Identity Claim:</strong> Worker bees die after stinging (self-sacrifice). Speaker rejects martyrdom—she has "self to recover." Queen = powerful, central, reproductive female identity.</p>
+
+                            <div class="quote-box">"I stand in a column / Of winged, unmiraculous women"</div>
+                            <p><strong>Collective Female Image:</strong> Worker bees = ordinary women, domestic labor. "Unmiraculous"—not special, not honored. Standing among them but separate (she's the queen).</p>
+
+                            <div class="quote-box">"They are flying off. / They are not hands folded / Or a sweet death. / I am in control"</div>
+                            <p><strong>Power & Rejection of Passivity:</strong> Bees leave—speaker takes control. "Not hands folded"—not prayer/submission. "Not sweet death"—not gentle feminine self-sacrifice. Active, powerful claim.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BALLOONS -->
+                <div class="poem-card" data-poem-name="balloons">
+                    <h3 onclick="togglePoem(this)">Balloons <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <div class="device-tag">Domestic Imagery</div>
+                        <div class="device-tag">Contrast</div>
+                        <div class="device-tag">Innocence</div>
+                        <div class="theme-tag">Childhood</div>
+                        <div class="theme-tag">Joy</div>
+                        <div class="theme-tag">Fragility</div>
+
+                        <div class="analysis-section">
+                            <h4>📖 Poem Summary</h4>
+                            <p>Plath's last completed poem (Feb 5, 1963). Tender observation of children playing with red and pink balloons. Rare gentle, domestic scene. Ends with balloon's destruction—fragile joy. Poignant as final poem.</p>
+                        </div>
+
+                        <div class="analysis-section">
+                            <h4>🎨 Literary Devices</h4>
+                            
+                            <div class="quote-box">"Since Christmas they have lived with us, / Guileless and clear"</div>
+                            <p><strong>Personification & Innocence:</strong> Balloons as houseguests—innocent, transparent. "Guileless"—pure, without deception. Like children themselves.</p>
+
+                            <div class="quote-box">"A red / Shred in his little fist"</div>
+                            <p><strong>Final Image & Destruction:</strong> Balloon popped, only shred remains. Child holds fragment. Joy's fragility. Some read this as ominous (Plath's impending death), others as simple observation of childhood's minor tragedies.</p>
+                        </div>
+
+                        <div class="note-box">
+                            <strong>A* Insight:</strong> As Plath's final poem, this is analyzed intensely for meaning. The domestic scene is tender, observant—rare maternal affection shown. But the balloon's destruction (inevitable—balloons always pop) suggests all joy is fragile, temporary. The "red shred" could be innocent or ominous (blood?). Context makes even gentle poem seem tragic.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional shorter poem summaries for completeness -->
+                
+                <!-- YOU'RE -->
+                <div class="poem-card" data-poem-name="you're">
+                    <h3 onclick="togglePoem(this)">You're <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Joyful poem to unborn baby. Series of playful metaphors—baby as "clownlike, happiest on your hands," "like a sprat in a pickle jug." Pure delight, no ambivalence. Rare unalloyed happiness in Plath.</p>
+                        <p><strong>Key Devices:</strong> Extended metaphor, playful similes, catalog of comparisons</p>
+                        <p><strong>Themes:</strong> Joy, anticipation, motherhood, wonder</p>
+                    </div>
+                </div>
+
+                <!-- A BIRTHDAY PRESENT -->
+                <div class="poem-card" data-poem-name="a birthday present">
+                    <h3 onclick="togglePoem(this)">A Birthday Present <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Speaker desires a mysterious "present" that seems to be death. The gift is veiled, withheld. Frustration with being teased, wanting revelation/ending. Death as desired gift.</p>
+                        <p><strong>Key Devices:</strong> Extended metaphor, repetition ("let me have it"), personification of death</p>
+                        <p><strong>Themes:</strong> Death wish, anticipation, frustration, revelation</p>
+                    </div>
+                </div>
+
+                <!-- LETTER IN NOVEMBER -->
+                <div class="poem-card" data-poem-name="letter in november">
+                    <h3 onclick="togglePoem(this)">Letter in November <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Morning walk in November. Speaker feels vitality despite cold season. Celebrates her own aliveness—"I am alive, alive, alive." Rare affirmation, though November = death season creates tension.</p>
+                        <p><strong>Key Devices:</strong> Repetition, natural imagery, color symbolism (gold, red against gray)</p>
+                        <p><strong>Themes:</strong> Vitality, nature, affirmation, seasonal change</p>
+                    </div>
+                </div>
+
+                <!-- THE RIVAL -->
+                <div class="poem-card" data-poem-name="the rival">
+                    <h3 onclick="togglePoem(this)">The Rival <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Short, sharp poem about romantic rival (possibly Ted Hughes's lover Assia Wevill). Moon imagery, coldness, distance. Rival is powerful, beautiful, but inhuman—"stones, cloud, snow."</p>
+                        <p><strong>Key Devices:</strong> Moon symbolism, natural imagery, personification</p>
+                        <p><strong>Themes:</strong> Jealousy, betrayal, coldness, comparison</p>
+                    </div>
+                </div>
+
+                <!-- THE APPLICANT (already included above, won't duplicate) -->
+
+                <!-- LITTLE FUGUE -->
+                <div class="poem-card" data-poem-name="little fugue">
+                    <h3 onclick="togglePoem(this)">Little Fugue <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Addresses dead father (like "Daddy" but more subdued). "Fugue" = musical form (Bach) but also psychiatric term (dissociative fugue). Father as absence, silence, clouds. War imagery (father lost leg in WWI).</p>
+                        <p><strong>Key Devices:</strong> Musical structure, cloud metaphor, repetition, war imagery</p>
+                        <p><strong>Themes:</strong> Father-loss, memory, absence, war trauma</p>
+                    </div>
+                </div>
+
+                <!-- YEARS -->
+                <div class="poem-card" data-poem-name="years">
+                    <h3 onclick="togglePoem(this)">Years <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Time passing, accumulation of years. Train imagery—years as coaches/cars passing. Speaker feels weight of accumulated time, watching life pass. Elegiac tone.</p>
+                        <p><strong>Key Devices:</strong> Train metaphor, accumulation, sound imagery</p>
+                        <p><strong>Themes:</strong> Time, aging, loss, passage</p>
+                    </div>
+                </div>
+
+                <!-- THE MUNICH MANNEQUINS -->
+                <div class="poem-card" data-poem-name="the munich mannequins">
+                    <h3 onclick="togglePoem(this)">The Munich Mannequins <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Mannequins as symbols of sterile, blank femininity. "Perfection is terrible, it cannot have children." Critique of idealized female beauty as lifeless. Snow, cold, Bavaria—sterile landscape matching sterile figures.</p>
+                        <p><strong>Key Devices:</strong> Symbolism, paradox, cold imagery</p>
+                        <p><strong>Themes:</strong> Female identity, sterility, perfection, artificiality</p>
+                    </div>
+                </div>
+
+                <!-- PARALYTIC -->
+                <div class="poem-card" data-poem-name="paralytic">
+                    <h3 onclick="togglePoem(this)">Paralytic <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> Speaker imagines being paralyzed (iron lung patient?). Total dependence, cannot move. But finds peace in stillness—"I smile, a buddha, all wants, all / Warps gone." Paralysis as escape from desire/suffering.</p>
+                        <p><strong>Key Devices:</strong> Medical imagery, Eastern religious allusion, irony</p>
+                        <p><strong>Themes:</strong> Disability, dependence, desire for numbness, peace through limitation</p>
+                    </div>
+                </div>
+
+                <!-- KINDNESS -->
+                <div class="poem-card" data-poem-name="kindness">
+                    <h3 onclick="togglePoem(this)">Kindness <span class="toggle-icon">▼</span></h3>
+                    <div class="poem-content collapsible">
+                        <p><strong>Summary:</strong> One of last poems (Feb 1, 1963). Kindness personified—"Dame Kindness." Speaker says she must learn what kindness is, but it's terrible knowledge. "The blood jet is poetry / There is no stopping it." Art requires blood/suffering.</p>
+                        <p><strong>Key Devices:</strong> Personification, disturbing juxtaposition, blood imagery</p>
+                        <p><strong>Themes:</strong> Suffering, poetry's cost, knowledge, maternal sacrifice</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Study Strategies Tab -->
+        <div id="study-strategies" class="tab-content">
+            <h2>A* Study Strategies</h2>
+
+            <div class="note-box">
+                <strong>Path to A*:</strong> An A* in A-Level English Literature requires deep textual knowledge, sophisticated analysis, historical understanding, and clear, compelling writing. These strategies will help you achieve excellence!
+            </div>
+
+            <div class="strategy-grid">
+                <div class="strategy-card">
+                    <h4>📝 Close Reading Technique</h4>
+                    <ul>
+                        <li>Read each text at least 3 times: first for plot/meaning, second for patterns/devices, third for nuances</li>
+                        <li>Annotate obsessively - note every metaphor, symbol, pattern</li>
+                        <li>Practice analyzing individual words - why THIS word not another?</li>
+                        <li>Make connections between different parts of texts</li>
+                        <li>Question everything - why does character say/do this here?</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <h4>🎯 Essay Planning Method</h4>
+                    <ul>
+                        <li>Always plan before writing - even in exams (5-10 minutes)</li>
+                        <li>Thesis statement must answer the question precisely</li>
+                        <li>Each paragraph = one idea, multiple pieces of evidence</li>
+                        <li>Integrate quotes smoothly - never "plop" them in</li>
+                        <li>End paragraphs with "so what?" - why does this matter?</li>
+                        <li>Conclusion must show development from introduction</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <h4>💭 Critical Perspectives</h4>
+                    <ul>
+                        <li>Learn major critical approaches: feminist, psychoanalytic, marxist, post-colonial</li>
+                        <li>Apply different lenses to same text - how does interpretation change?</li>
+                        <li>Engage with critics but form YOUR own view</li>
+                        <li>Use phrases like "One could argue..." to show awareness of debate</li>
+                        <li>Historical context isn't just background - it shapes meaning</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <h4>📚 Quote Bank Creation</h4>
+                    <ul>
+                        <li>Memorize 10-15 key quotes per text (short, versatile ones)</li>
+                        <li>Know them perfectly - spelling, punctuation matter!</li>
+                        <li>Practice using each quote in different arguments</li>
+                        <li>Link quotes to multiple themes</li>
+                        <li>Include context/who said it for Tempest</li>
+                        <li>For Plath: know poem titles, key lines, devices</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <h4>🕐 Timed Practice</h4>
+                    <ul>
+                        <li>Practice essays under exam conditions regularly</li>
+                        <li>Time management: 5min plan, 40min write, 5min check</li>
+                        <li>Write by hand to build stamina</li>
+                        <li>Practice starting quickly - first paragraph in 10 minutes</li>
+                        <li>Learn to write fast but legibly</li>
+                        <li>Simulate exam pressure - no phone, music, distractions</li>
+                    </ul>
+                </div>
+
+                <div class="strategy-card">
+                    <h4>🎭 Comparative Analysis</h4>
+                    <ul>
+                        <li>Find connections between Tempest and Plath</li>
+                        <li>Both explore: power, isolation, identity, language, nature</li>
+                        <li>Compare Shakespeare's language challenges to Plath's confessional directness</li>
+                        <li>Historical contexts shape themes differently</li>
+                        <li>Practice weaving between texts in single essay</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Specific Exam Techniques</h3>
+
+            <div class="analysis-section">
+                <h4>For Shakespeare (The Tempest)</h4>
+                <ul>
+                    <li><strong>Language Analysis:</strong> Always comment on HOW Shakespeare uses language, not just what he says. Discuss iambic pentameter breaks, prose vs verse, imagery patterns</li>
+                    <li><strong>Character Complexity:</strong> Avoid simple judgments. Show how characters are contradictory (e.g., Prospero is both victim and oppressor)</li>
+                    <li><strong>Stagecraft:</strong> Remember it's a PLAY! Discuss staging, audience response, visual elements (masque, magic tricks)</li>
+                    <li><strong>Genre Awareness:</strong> It's a romance - discuss how Shakespeare uses/subverts genre conventions</li>
+                    <li><strong>Historical Context:</strong> Weave in colonialism, Jacobean court, magic beliefs naturally - don't dump info</li>
+                </ul>
+            </div>
+
+            <div class="analysis-section">
+                <h4>For Plath (Ariel Poems)</h4>
+                <ul>
+                    <li><strong>Literary Devices:</strong> Identify AND analyze effect. Don't just say "metaphor" - explain what it reveals</li>
+                    <li><strong>Biography vs. Art:</strong> Acknowledge biographical context but show how poems transcend personal. "While Plath drew on personal experience, the poem explores universal..."</li>
+                    <li><strong>Confessional Poetry:</strong> Understand the movement/genre. Plath pioneered making private pain public art</li>
+                    <li><strong>Compare Poems:</strong> Show knowledge of collection. Link recurring images (bees, horses, mirrors, etc.)</li>
+                    <li><strong>Feminist Reading:</strong> Many Plath poems critique 1950s-60s gender roles. Show awareness without being reductive</li>
+                    <li><strong>Controversy:</strong> Address Holocaust imagery debate, but have YOUR position defended</li>
+                </ul>
+            </div>
+
+            <h3>Sample Essay Structures</h3>
+
+            <div class="character-card">
+                <h4>Thematic Essay Structure</h4>
+                <p><strong>Introduction:</strong> Define theme, thesis statement, mention both texts</p>
+                <p><strong>Para 1:</strong> How Shakespeare explores theme in Tempest + specific evidence</p>
+                <p><strong>Para 2:</strong> How Plath explores same theme + specific evidence</p>
+                <p><strong>Para 3:</strong> Compare/contrast their approaches, contexts differ</p>
+                <p><strong>Para 4:</strong> Deepen analysis - complications, alternative readings</p>
+                <p><strong>Conclusion:</strong> Synthesize, show development from intro, final insight</p>
+            </div>
+
+            <div class="character-card">
+                <h4>Character Analysis Structure</h4>
+                <p><strong>Introduction:</strong> Character's role, your argument about their significance</p>
+                <p><strong>Para 1:</strong> Initial presentation - what do we first learn?</p>
+                <p><strong>Para 2:</strong> Key relationships - how do others respond to them?</p>
+                <p><strong>Para 3:</strong> Language analysis - how does their speech reveal character?</p>
+                <p><strong>Para 4:</strong> Symbolic function - what do they represent thematically?</p>
+                <p><strong>Conclusion:</strong> Overall significance, why character matters to work's meaning</p>
+            </div>
+
+            <h3>Language to Elevate Your Essays</h3>
+
+            <table>
+                <tr>
+                    <th>Instead of...</th>
+                    <th>Try...</th>
+                </tr>
+                <tr>
+                    <td>"Shows"</td>
+                    <td>"Illuminates," "reveals," "suggests," "demonstrates," "implies"</td>
+                </tr>
+                <tr>
+                    <td>"Says"</td>
+                    <td>"Asserts," "declares," "proclaims," "articulates," "contends"</td>
+                </tr>
+                <tr>
+                    <td>"Important"</td>
+                    <td>"Significant," "crucial," "pivotal," "central," "fundamental"</td>
+                </tr>
+                <tr>
+                    <td>"The author uses..."</td>
+                    <td>"Shakespeare employs...", "Plath deploys...", "Through...", "Via..."</td>
+                </tr>
+                <tr>
+                    <td>"This proves..."</td>
+                    <td>"This suggests...", "This implies...", "This indicates..."</td>
+                </tr>
+            </table>
+
+            <div class="note-box">
+                <strong>Final A* Tips:</strong>
+                <ul>
+                    <li>Be specific - vague generalities get low marks</li>
+                    <li>Sophisticated ≠ complicated. Clear, precise writing wins</li>
+                    <li>Show independent thought - examiners want YOUR analysis</li>
+                    <li>Integrate quotes seamlessly into YOUR sentences</li>
+                    <li>Every paragraph must advance your argument</li>
+                    <li>Check spelling, especially of authors' names and character names!</li>
+                    <li>Read beyond the texts - articles, criticism, interviews</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Progress Tracker Tab -->
+        <div id="progress" class="tab-content">
+            <h2>Track Your Progress</h2>
+
+            <div class="progress-tracker">
+                <h3>Overall Study Progress</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overall-progress" style="width: 0%">0%</div>
+                </div>
+            </div>
+
+            <h3>The Tempest Checklist</h3>
+            <ul class="checkbox-list" id="tempest-checklist">
+                <li><input type="checkbox" onchange="updateProgress()"> Read entire play at least once</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Understand plot and all five acts</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Memorized key quotes (10-15)</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Understand all major characters</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Know historical context (colonialism, Jacobean court)</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Identified major themes and can discuss them</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Practiced analyzing language and stagecraft</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Written at least 2 practice essays</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Read critical essays/reviews</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Can discuss genre (romance/tragicomedy)</li>
+            </ul>
+
+            <h3>Sylvia Plath Checklist</h3>
+            <ul class="checkbox-list" id="plath-checklist">
+                <li><input type="checkbox" onchange="updateProgress()"> Read all 27 poems multiple times</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Analyzed literary devices in each poem</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Memorized key lines from 10+ poems</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Understand biographical context (but don't reduce to biography!)</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Can discuss confessional poetry movement</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Identified recurring themes and images</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Understand feminist readings of poems</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Can discuss Holocaust imagery controversy</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Written practice essays on Plath</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Read critical analysis of Ariel collection</li>
+            </ul>
+
+            <h3>Exam Skills Checklist</h3>
+            <ul class="checkbox-list" id="skills-checklist">
+                <li><input type="checkbox" onchange="updateProgress()"> Practiced timed essay writing</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Can plan essay in 5-10 minutes</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Comfortable writing by hand for 50+ minutes</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Know how to integrate quotes smoothly</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Can apply multiple critical perspectives</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Practiced comparative analysis</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Understand essay structure (intro, body, conclusion)</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Completed past paper questions</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Reviewed and learned from marked work</li>
+                <li><input type="checkbox" onchange="updateProgress()"> Feel confident about exam day!</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>Study Tips:</strong>
+                <ul>
+                    <li>Check off items as you complete them</li>
+                    <li>Your progress percentage updates automatically</li>
+                    <li>Aim for 100% before your exam!</li>
+                    <li>Review unchecked items regularly</li>
+                    <li>Don't rush - deep understanding beats surface coverage</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab switching
+        function openTab(evt, tabName) {
+            const tabContents = document.getElementsByClassName("tab-content");
+            for (let i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            
+            const tabButtons = document.getElementsByClassName("tab-button");
+            for (let i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        // Toggle poem content
+        function togglePoem(element) {
+            const content = element.nextElementSibling;
+            const icon = element.querySelector('.toggle-icon');
+            
+            if (content.classList.contains('show')) {
+                content.classList.remove('show');
+                icon.classList.remove('open');
+            } else {
+                content.classList.add('show');
+                icon.classList.add('open');
+            }
+        }
+
+        // Search poems
+        function searchPoems() {
+            const input = document.getElementById('poem-search');
+            const filter = input.value.toLowerCase();
+            const poemsContainer = document.getElementById('poems-container');
+            const poems = poemsContainer.getElementsByClassName('poem-card');
+            
+            for (let i = 0; i < poems.length; i++) {
+                const poemName = poems[i].getAttribute('data-poem-name');
+                if (poemName.includes(filter)) {
+                    poems[i].style.display = '';
+                } else {
+                    poems[i].style.display = 'none';
+                }
+            }
+        }
+
+        // Update progress
+        function updateProgress() {
+            const allCheckboxes = document.querySelectorAll('.checkbox-list input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('.checkbox-list input[type="checkbox"]:checked');
+            
+            const percentage = Math.round((checkedBoxes.length / allCheckboxes.length) * 100);
+            const progressFill = document.getElementById('overall-progress');
+            progressFill.style.width = percentage + '%';
+            progressFill.textContent = percentage + '%';
+            
+            // Update list item styling
+            checkedBoxes.forEach(checkbox => {
+                checkbox.parentElement.classList.add('checked');
+            });
+            
+            const uncheckedBoxes = document.querySelectorAll('.checkbox-list input[type="checkbox"]:not(:checked)');
+            uncheckedBoxes.forEach(checkbox => {
+                checkbox.parentElement.classList.remove('checked');
+            });
+            
+            // Save progress to localStorage
+            saveProgress();
+        }
+
+        // Save progress to localStorage
+        function saveProgress() {
+            const checkboxes = document.querySelectorAll('.checkbox-list input[type="checkbox"]');
+            const progress = {};
+            
+            checkboxes.forEach((checkbox, index) => {
+                progress[index] = checkbox.checked;
+            });
+            
+            localStorage.setItem('literatureProgress', JSON.stringify(progress));
+        }
+
+        // Load progress from localStorage
+        function loadProgress() {
+            const saved = localStorage.getItem('literatureProgress');
+            if (saved) {
+                const progress = JSON.parse(saved);
+                const checkboxes = document.querySelectorAll('.checkbox-list input[type="checkbox"]');
+                
+                checkboxes.forEach((checkbox, index) => {
+                    if (progress[index]) {
+                        checkbox.checked = true;
+                    }
+                });
+                
+                updateProgress();
+            }
+        }
+
+        // Initialize on page load
+        window.onload = function() {
+            loadProgress();
+        };
+
+        // Interactive Character Map Functions
+        const characterData = {
+            prospero: {
+                name: "Prospero",
+                role: "The Rightful Duke of Milan / Magician",
+                details: `
+                    <p><strong>Key Traits:</strong> Powerful, controlling, learned, vengeful (then forgiving), protective father</p>
+                    <p><strong>Represents:</strong> The artist/playwright (controlling the "play" on the island), colonizer, patriarch, reason/civilization</p>
+                    <p><strong>Character Arc:</strong> Goes from seeking revenge to choosing forgiveness and freedom. Renounces magic = Shakespeare retiring?</p>
+                    <div class="quote-box" style="margin-top: 15px;">"We are such stuff as dreams are made on, and our little life is rounded with a sleep." - Prospero's famous meditation on mortality and illusion</div>
+                    <p><strong>Analysis:</strong> Prospero is morally complex. He's sympathetic (wronged, protective) but also tyrannical (enslaves Caliban, controls everyone). This ambiguity makes him fascinating!</p>
+                `
+            },
+            miranda: {
+                name: "Miranda",
+                role: "Prospero's Daughter",
+                details: `
+                    <p><strong>Key Traits:</strong> Innocent, compassionate, naïve, obedient but with her own will</p>
+                    <p><strong>Represents:</strong> Purity, the "civilized" woman, new possibilities</p>
+                    <p><strong>Character Arc:</strong> Awakens to love and the wider world. Her famous line "O brave new world" is both hopeful and ironic—she doesn't know how corrupt people can be</p>
+                    <div class="quote-box" style="margin-top: 15px;">"O brave new world, that has such people in't!" - Miranda upon seeing the nobles (the irony: they're actually terrible people!)</div>
+                    <p><strong>Analysis:</strong> Critics debate if she has agency or is just Prospero's pawn. She does defy him when in love, showing some independence.</p>
+                `
+            },
+            ariel: {
+                name: "Ariel",
+                role: "Air Spirit / Prospero's Servant",
+                details: `
+                    <p><strong>Key Traits:</strong> Magical, eager to please, desires freedom, efficient, merciful</p>
+                    <p><strong>Represents:</strong> Imagination, art, the ephemeral, non-human intelligence</p>
+                    <p><strong>Character Arc:</strong> Serves Prospero loyally while longing for freedom, which is finally granted</p>
+                    <div class="quote-box" style="margin-top: 15px;">"Do you love me, master? No?" - Ariel's poignant question that reveals longing for emotional connection</div>
+                    <p><strong>Analysis:</strong> Ariel is neither human nor purely mechanical—somewhere between. This middle ground makes Ariel fascinating. Gender-neutral (usually), representing pure creativity.</p>
+                `
+            },
+            caliban: {
+                name: "Caliban",
+                role: "Son of the witch Sycorax / 'Savage and deformed slave'",
+                details: `
+                    <p><strong>Key Traits:</strong> Resentful, poetic, degraded, angry, connected to nature</p>
+                    <p><strong>Represents:</strong> The colonized native, "natural man," the Other, rebellion against oppression</p>
+                    <p><strong>Character Arc:</strong> Goes from Prospero's servant to attempted murderer, to final recognition</p>
+                    <div class="quote-box" style="margin-top: 15px;">"You taught me language, and my profit on't / Is I know how to curse." - Caliban's bitter recognition of colonial education</div>
+                    <p><strong>Analysis:</strong> Most complex character! He speaks beautifully about the island but is treated as a monster. His attempted rape of Miranda is condemned, but his anger at being dispossessed is sympathetic. Post-colonial readings center him as the tragic hero.</p>
+                `
+            },
+            ferdinand: {
+                name: "Ferdinand",
+                role: "Prince of Naples / Alonso's Son",
+                details: `
+                    <p><strong>Key Traits:</strong> Noble, romantic, patient, willing to work</p>
+                    <p><strong>Represents:</strong> Ideal young lover, redemption of next generation, hope</p>
+                    <p><strong>Character Arc:</strong> Tested by Prospero through labor, proves himself worthy of Miranda</p>
+                    <p><strong>Analysis:</strong> Less complex than others, but that's the point—he represents uncomplicated virtue and the possibility of a better future.</p>
+                `
+            },
+            antonio: {
+                name: "Antonio",
+                role: "Prospero's Treacherous Brother / Usurping Duke of Milan",
+                details: `
+                    <p><strong>Key Traits:</strong> Ambitious, cynical, unrepentant, manipulative</p>
+                    <p><strong>Represents:</strong> Political evil, Machiavellian ambition</p>
+                    <p><strong>Character Arc:</strong> Notably DOESN'T repent—remains silent when confronted. This is significant!</p>
+                    <p><strong>Analysis:</strong> The unredeemed villain. His silence suggests that forgiveness doesn't always lead to redemption. Some critics see this as Shakespeare's realism.</p>
+                `
+            },
+            alonso: {
+                name: "Alonso",
+                role: "King of Naples",
+                details: `
+                    <p><strong>Key Traits:</strong> Remorseful, grief-stricken, capable of change</p>
+                    <p><strong>Represents:</strong> Genuine repentance and redemption</p>
+                    <p><strong>Character Arc:</strong> From guilt over his role in Prospero's exile to joy at son's survival and reconciliation</p>
+                    <p><strong>Analysis:</strong> Contrasts with Antonio—shows that true remorse enables forgiveness to work.</p>
+                `
+            },
+            gonzalo: {
+                name: "Gonzalo",
+                role: "Honest Old Counsellor",
+                details: `
+                    <p><strong>Key Traits:</strong> Optimistic, idealistic, kind-hearted, loyal</p>
+                    <p><strong>Represents:</strong> Humanist philosophy, utopian thinking</p>
+                    <p><strong>Character Arc:</strong> Remains consistently good throughout, providing moral compass</p>
+                    <p><strong>Analysis:</strong> His utopian speech (based on Montaigne) presents an ideal society but is mocked by cynics. Shakespeare presents both views without fully endorsing either.</p>
+                `
+            }
+        };
+
+        function showCharacterInfo(characterId) {
+            const character = characterData[characterId];
+            if (!character) return;
+
+            // Remove active class from all nodes
+            const allNodes = document.querySelectorAll('.character-node');
+            allNodes.forEach(node => node.classList.remove('active'));
+
+            // Add active class to clicked node
+            const clickedNode = document.querySelector(`[data-character="${characterId}"]`);
+            if (clickedNode) {
+                clickedNode.classList.add('active');
+            }
+
+            // Update info panel
+            document.getElementById('character-name').textContent = character.name;
+            document.getElementById('character-role').textContent = character.role;
+            document.getElementById('character-details').innerHTML = character.details;
+            document.getElementById('character-info-panel').style.display = 'block';
+
+            // Scroll to info panel
+            document.getElementById('character-info-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeCharacterInfo() {
+            document.getElementById('character-info-panel').style.display = 'none';
+            
+            // Remove active class from all nodes
+            const allNodes = document.querySelectorAll('.character-node');
+            allNodes.forEach(node => node.classList.remove('active'));
+        }
+    </script>
+</body>
+</html>
